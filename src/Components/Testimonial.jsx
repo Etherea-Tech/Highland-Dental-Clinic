@@ -34,7 +34,7 @@ const Testimonials = () => {
   return (
     <section id="reviews" className="clinic-section clinic-reviews" aria-labelledby="reviews-title">
       <div className="clinic-container">
-        <div className="clinic-reviews-heading">
+        <div className="clinic-reviews-heading clinic-section-heading">
           <div><p className="clinic-eyebrow">Testimonials</p><h2 id="reviews-title">Trusted by <span>Patients</span></h2><p>A few recent words from our patients on Google.</p></div>
           <GoogleRating />
         </div>

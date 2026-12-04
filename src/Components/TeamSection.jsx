@@ -13,8 +13,8 @@ const TeamSection = () => (
       </div>
       <div className="clinic-team-grid">
         {teamMembers.map((member) => (
-          <article className="clinic-team-card" key={member.id}>
-            <div className="clinic-team-photo"><img src={member.image} srcSet={member.imageSrcSet} sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 899px) calc((100vw - 88px) / 2), 390px" alt={member.name} style={{ objectPosition: member.imagePosition }} width="512" height="512" loading="lazy" /></div>
+          <article className="clinic-team-card clinic-home-team-card" key={member.id}>
+            <div className="clinic-team-photo"><img src={member.image} srcSet={member.imageSrcSet} sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 1099px) calc((100vw - 86px) / 2), 350px" alt={member.name} style={{ objectPosition: member.imagePosition }} width="512" height="512" loading="lazy" /></div>
             <div className="clinic-team-details">
               <p className="clinic-team-specialty">{member.specialty}</p>
               <h3>{member.name}</h3><p className="clinic-team-role">{member.role}</p>

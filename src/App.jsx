@@ -4,6 +4,7 @@ import ContactUs from "./Components/ContactUs";
 import EmergencyDental from "./Components/EmergencyDental";
 import Header from "./Components/Header";
 import HeroSection from "./Components/HeroSection";
+import PatientHighlights from "./Components/PatientHighlights";
 import LanguageBar from "./Components/LanguageBar";
 
 import Services from "./Components/Services";
@@ -80,15 +81,15 @@ function App() {
           <Route
             path="/"
             element={
-              <>
+              <div className="clinic-home">
                 <HeroSection />
+                <PatientHighlights />
                 <EmergencyDentalSmall />
                 <TeamSection />
                 <Testimonial />
                 <Services />
                 <ContactUs />
-               
-              </>
+              </div>
             }
           />
 
