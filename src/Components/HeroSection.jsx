@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, CalendarDays } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const slides = [
   { src: "/images/clinic/clinic.jpeg", alt: "Highland Hills Dental Centre clinic entrance", label: "Our clinic", fit: "contain" },
@@ -85,10 +85,6 @@ export default function HeroSection() {
           </div>
           <div className="clinic-carousel-dots" role="group" aria-label="Choose a hero image">
             {slides.map((slide, index) => <button key={slide.src} type="button" aria-label={`Show image ${index + 1}: ${slide.label}`} aria-current={index === currentSlide ? "true" : undefined} onClick={() => showSlide(index)}><span /></button>)}
-          </div>
-          <div className="clinic-hero-card">
-            <span className="clinic-icon-tile"><CalendarDays size={25} aria-hidden="true" /></span>
-            <div><h2>Your smile. Your schedule.</h2><p>Speak with our team to plan your visit.</p></div>
           </div>
         </div>
       </div>
