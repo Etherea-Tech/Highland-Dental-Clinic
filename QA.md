@@ -67,3 +67,13 @@ Exam-page refinements: breadcrumb now reads Dental Exam & Cleaning; hero icon re
 - Checked at 390px: next button advances to review 2; final dot selects review 3 and disables Next. At 320px, card width matches the track and there is no page overflow.
 - At 1440px, the three-column grid remains and slider controls are hidden.
 - Production build, scoped testimonial ESLint and whitespace checks pass. Emergency panel call button uses a contrasting white background with slate text.
+
+## SEO audit and metadata — December 5, 2026
+
+- Reproduced live Netlify homepage Lighthouse SEO score of 91/100 with Lighthouse 12.8.2. The failed check was `link-text`: three testimonial links labelled only Read More. Replaced their visible text with Read Google review.
+- Production preview homepage scores 100/100 for SEO, with no failed automated SEO audits. This is a local result; the deployed site has not yet received these changes.
+- Added valid robots.txt and a build-generated sitemap covering all 34 existing routes. Build output includes unique titles, descriptions and canonical URLs in each route’s HTML; client navigation updates the same metadata.
+- Added Dentist JSON-LD using existing clinic identity and contact details, without ratings, unverifiable claims or invented staff. Checked JSON syntax; this is not a Google rich-result certification.
+- Validated all 34 routes against App routes, unique titles, single descriptions/canonicals, sitemap coverage, JSON-LD parseability and crawler-file content. Scoped lint and production build pass. Root-canals metadata verified after browser navigation.
+- React still renders page bodies in the browser. The generated route HTML contains search metadata, not prerendered service content.
+- A Lighthouse score does not guarantee search position, indexing or traffic. Search Console verification, sitemap submission and clinic-managed Google Business Profile work remain outside this local code change.

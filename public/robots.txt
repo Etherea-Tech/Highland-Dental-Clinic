@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://highland-dental-clinic.netlify.app/sitemap.xml
