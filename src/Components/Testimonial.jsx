@@ -64,7 +64,7 @@ const Testimonials = () => {
                 {[...Array(testimonial.rating)].map((_, i) => <Star key={i} size={17} fill="currentColor" aria-hidden="true" />)}
               </div>
               <blockquote>“{testimonial.text}”</blockquote>
-              <a className="clinic-review-more" href={clinic.mapUrl} target="_blank" rel="noreferrer" aria-label={`Read more of ${testimonial.name}’s review on Google Maps`}>Read More <ArrowRight size={16} aria-hidden="true" /></a>
+              <a className="clinic-review-more" href={clinic.reviewsUrl} target="_blank" rel="noreferrer" aria-label={`Read more of ${testimonial.name}’s review on Google Maps`}>Read More <ArrowRight size={16} aria-hidden="true" /></a>
               <div className="clinic-review-author">
                 <div className="clinic-review-avatar" aria-hidden="true">{testimonial.image ? <img src={testimonial.image} alt="" width="43" height="43" loading="lazy" referrerPolicy="no-referrer" /> : testimonial.name.split(" ").map((part) => part[0]).join("")}</div>
                 <div><h3>{testimonial.name}</h3><span><FcGoogle size={13} aria-hidden="true" />Google Review</span></div>
@@ -80,7 +80,7 @@ const Testimonials = () => {
           <span className="sr-only" aria-live="polite">Review {activeReview + 1} of {testimonials.length}</span>
           <button type="button" aria-label="Next review" aria-controls="clinic-review-slides" disabled={activeReview === testimonials.length - 1} onClick={() => scrollToReview(activeReview + 1)}>›</button>
         </div>
-        <div className="clinic-section-action"><a className="clinic-button clinic-button-slate" href={clinic.mapUrl} target="_blank" rel="noreferrer">Read Google Reviews <ArrowRight size={18} aria-hidden="true" /></a></div>
+        <div className="clinic-section-action"><a className="clinic-button clinic-button-slate" href={clinic.reviewsUrl} target="_blank" rel="noreferrer">Read Google Reviews <ArrowRight size={18} aria-hidden="true" /></a></div>
       </div>
     </section>
   );

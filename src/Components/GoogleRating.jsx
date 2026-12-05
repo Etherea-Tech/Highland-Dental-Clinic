@@ -4,7 +4,7 @@ import { clinic } from "../clinicDetails";
 
 export default function GoogleRating({ footer = false }) {
   return (
-    <a className={`clinic-rating${footer ? " clinic-rating-footer" : ""}`} href={clinic.mapUrl} target="_blank" rel="noreferrer" aria-label={`Rated ${clinic.googleRating} out of 5 on Google from ${clinic.googleReviewCount} reviews. Read reviews on Google Maps.`}>
+    <a className={`clinic-rating${footer ? " clinic-rating-footer" : ""}`} href={clinic.reviewsUrl} target="_blank" rel="noreferrer" aria-label={`Rated ${clinic.googleRating} out of 5 on Google from ${clinic.googleReviewCount} reviews. Read reviews on Google Maps.`}>
       <span className="clinic-rating-score">
         <strong>{clinic.googleRating}</strong>
         <span className="clinic-rating-stars" aria-hidden="true">{Array.from({ length: 5 }, (_, index) => <Star key={index} size={14} fill="currentColor" />)}</span>

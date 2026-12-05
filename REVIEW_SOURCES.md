@@ -20,3 +20,5 @@ Ashley B’s profile image URL was also supplied by the user. The separately sup
 Priyal Gandhi’s profile image URL was supplied by the user and is displayed on his testimonial card.
 
 The shared 4.9/5 Google rating is shown in the testimonial heading and footer. It was observed on the listing on November 13, 2026 and confirmed by the user. The badge includes 812 Google reviews, observed during the same inspection and supplied by the user. No automatic refresh is claimed.
+
+Review navigation now uses the Google Maps Reviews-tab URL in `clinic.reviewsUrl`, verified with the Reviews tab selected on December 5, 2026. Rating badges, testimonial Read More links and Read Google Reviews all use this destination. Address/directions links retain `clinic.mapUrl`.
