@@ -54,10 +54,15 @@ html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 .clinic-menu-toggle { display: none; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: var(--clinic-slate); cursor: pointer; border-radius: 8px; }
 .clinic-mobile-nav { max-height: calc(100dvh - 170px); overflow-y: auto; padding: 12px 24px 24px; border-top: 1px solid var(--clinic-border); background: white; }
 .clinic-mobile-nav > a, .clinic-mobile-nav summary { display: block; padding: 14px 6px; font-weight: 600; color: var(--clinic-slate); }
-.clinic-mobile-nav summary { cursor: pointer; }
+.clinic-mobile-nav summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; cursor: pointer; list-style: none; }
+.clinic-mobile-nav summary::-webkit-details-marker { display: none; }
+.clinic-mobile-nav summary > svg { flex-shrink: 0; transition: transform .2s; }
+.clinic-mobile-nav details[open] > summary > svg { transform: rotate(180deg); }
+.clinic-mobile-submenu { margin: 6px 0 12px; padding-left: 12px; border-left: 2px solid var(--clinic-border); }
+.clinic-mobile-service-items { padding: 4px 8px 10px; }
 .clinic-mobile-nav > .clinic-button { color: white; text-align: center; margin-top: 15px; }
-.clinic-mobile-category { padding: 8px 0; }
-.clinic-mobile-category p { font-size: 11px; font-weight: 700; color: var(--clinic-teal); margin-bottom: 8px; }
+.clinic-mobile-category { border-bottom: 1px solid var(--clinic-border); }
+.clinic-mobile-nav .clinic-mobile-category > summary { font-size: 13px; color: var(--clinic-teal); }
 .clinic-mobile-category a { display: flex; gap: 10px; align-items: center; font-size: 13px; padding: 7px 0; }
 .clinic-hero { position: relative; background: linear-gradient(130deg, white 45%, #f6fafb); padding: 50px 0 78px; overflow: hidden; }
 .clinic-hero::before { content: ''; position: absolute; width: 420px; height: 420px; right: -120px; top: 10%; border-radius: 50%; background: var(--clinic-pale); filter: blur(45px); opacity: .65; }

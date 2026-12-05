@@ -1134,10 +1134,21 @@ const Header = () => {
       </div>
       {isMobileMenuOpen && (
         <nav id="clinic-mobile-nav" className="clinic-mobile-nav" aria-label="Mobile navigation">
-          {links.map(([label, href]) => <Link key={label} to={href} onClick={closeMenus}>{label}</Link>)}
-          <details><summary>Services</summary>
-            {serviceCategories.map((category) => <div key={category.category} className="clinic-mobile-category"><p>{category.category}</p>{category.items.map((service) => <Link key={service.href} to={service.href} onClick={closeMenus}><span className="clinic-menu-icon" aria-hidden="true">{service.icon}</span>{service.name}</Link>)}</div>)}
+          <Link to="/" onClick={closeMenus}>Home</Link>
+          <details className="clinic-mobile-services">
+            <summary>Services <ChevronDown size={18} aria-hidden="true" /></summary>
+            <div className="clinic-mobile-submenu">
+              {serviceCategories.map((category) => (
+                <details key={category.category} className="clinic-mobile-category">
+                  <summary>{category.category}<ChevronDown size={16} aria-hidden="true" /></summary>
+                  <div className="clinic-mobile-service-items">
+                    {category.items.map((service) => <Link key={service.href} to={service.href} onClick={closeMenus}><span className="clinic-menu-icon" aria-hidden="true">{service.icon}</span>{service.name}</Link>)}
+                  </div>
+                </details>
+              ))}
+            </div>
           </details>
+          {links.slice(1).map(([label, href]) => <Link key={label} to={href} onClick={closeMenus}>{label}</Link>)}
           <Link to="/#send-message" className="clinic-button" onClick={closeMenus}>Request an Appointment</Link>
         </nav>
       )}
