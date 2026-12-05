@@ -26,7 +26,7 @@ export default function LanguageBar() {
             ))}
           </div>
         </div>
-        <a href="/#contact" className="clinic-availability">
+        <a href="/#send-message" className="clinic-availability">
           <CalendarDays size={16} aria-hidden="true" />
           <strong>Evening & weekend appointments available</strong>
           <span className="clinic-availability-link">Find your appointment <ChevronRight size={14} aria-hidden="true" /></span>

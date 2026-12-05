@@ -262,7 +262,7 @@ const Services = () => {
         </div>
         <div className="clinic-specialized">
           <div><h3>Need a specialized service not listed here?</h3><p>Contact our team to discuss your dental care needs.</p></div>
-          <a className="clinic-button" href="tel:+15195789826">Contact Clinic: (519) 578-9826</a>
+          <Link className="clinic-button" to="/#send-message">Send us a Message</Link>
         </div>
       </div>
     </section>

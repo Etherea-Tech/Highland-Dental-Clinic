@@ -190,7 +190,7 @@ const DentalExamCleaning = () => {
               <p className="clinic-hero-description">Welcome to Highland Hills Dental Centre! We are committed to providing comprehensive dental care to ensure your oral health and beautiful smile. Regular exams and cleanings are the heart of our preventive approach.</p>
               <div className="clinic-emergency-hero-actions">
                 <a href={clinic.phoneHref} className="clinic-button clinic-button-large"><Phone size={18} aria-hidden="true" />Call {clinic.phone}</a>
-                <Link to="/#contact" className="clinic-general-phone">Request an Appointment <ArrowRight size={18} aria-hidden="true" /></Link>
+                <Link to="/#send-message" className="clinic-general-phone">Request an Appointment <ArrowRight size={18} aria-hidden="true" /></Link>
               </div>
             </div>
             <div className="clinic-general-photo">
@@ -285,7 +285,7 @@ const DentalExamCleaning = () => {
               <p>We recommend scheduling regular exams and cleanings every six months. By partnering with us, you're taking proactive steps toward a healthier smile that lasts a lifetime.</p>
             </div>
             <div className="clinic-general-booking-actions">
-              <Link to="/#contact" className="clinic-button clinic-button-large">Request an Appointment <ArrowRight size={18} aria-hidden="true" /></Link>
+              <Link to="/#send-message" className="clinic-button clinic-button-large">Request an Appointment <ArrowRight size={18} aria-hidden="true" /></Link>
               <a href={clinic.phoneHref} className="clinic-general-phone"><Phone size={17} aria-hidden="true" />Call {clinic.phone}</a>
             </div>
           </div>

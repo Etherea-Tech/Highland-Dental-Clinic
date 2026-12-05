@@ -248,7 +248,7 @@ const GeneralServices = () => {
               <p className="clinic-eyebrow">Comprehensive care</p>
               <h1 id="general-title">General <span>Dentistry</span></h1>
               <p className="clinic-hero-description">From routine cleanings to complex restorative procedures, our comprehensive general dentistry services form the foundation of a lifetime of healthy, beautiful smiles.</p>
-              <Link to="/#contact" className="clinic-button clinic-button-large">Request an Appointment <ArrowRight size={18} aria-hidden="true" /></Link>
+              <Link to="/#send-message" className="clinic-button clinic-button-large">Request an Appointment <ArrowRight size={18} aria-hidden="true" /></Link>
             </div>
             <div className="clinic-general-photo">
               <img src="/images/responsive/dental-xray-1440.jpg" srcSet="/images/responsive/dental-xray-720.jpg 720w, /images/responsive/dental-xray-1440.jpg 1440w" sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 899px) calc(100vw - 64px), 583px" alt="Dental instruments held over a panoramic dental X-ray" width="1440" height="825" fetchPriority="high" />
@@ -285,7 +285,7 @@ const GeneralServices = () => {
               <p>Preventative care is the best way to maintain your oral health. Book your appointment today.</p>
             </div>
             <div className="clinic-general-booking-actions">
-              <Link to="/#contact" className="clinic-button clinic-button-large">Request an Appointment <ArrowRight size={18} aria-hidden="true" /></Link>
+              <Link to="/#send-message" className="clinic-button clinic-button-large">Request an Appointment <ArrowRight size={18} aria-hidden="true" /></Link>
               <a href={clinic.phoneHref} className="clinic-general-phone"><Phone size={17} aria-hidden="true" />Call {clinic.phone}</a>
             </div>
           </div>

@@ -55,7 +55,7 @@ import LocalAnesthesia from "./Components/Services/Anesthesia/LocalAnesthesia";
 import OralSedation from "./Components/Services/Anesthesia/OralSedation";
 
 function ScrollToLocation() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
   useEffect(() => {
     if (hash) {
       const target = document.getElementById(decodeURIComponent(hash.slice(1)));
@@ -63,7 +63,7 @@ function ScrollToLocation() {
     } else {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
   return null;
 }
 

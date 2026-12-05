@@ -15,7 +15,7 @@ export default function EmergencyDentalSmall() {
             <h3>Help starts with a call.</h3>
             <p>Contact our clinic during opening hours.</p>
             <a href="tel:+15195789826" className="clinic-button"><Phone size={20} aria-hidden="true" />Call (519) 578-9826</a>
-            <Link to="/#contact" className="clinic-emergency-link">Request an Urgent Appointment <ArrowUpRight size={16} aria-hidden="true" /></Link>
+            <Link to="/#send-message" className="clinic-emergency-link">Request an Urgent Appointment <ArrowUpRight size={16} aria-hidden="true" /></Link>
           </div>
         </div>
       </div>

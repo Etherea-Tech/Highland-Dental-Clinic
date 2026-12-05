@@ -53,3 +53,10 @@ Exam-page refinements: breadcrumb now reads Dental Exam & Cleaning; hero icon re
 - Original inline SVG strings and clinical description arrays were compared against pre-edit snapshots for all 25 pages and preserved. Existing alternating process layouts remain intact; reduced-motion preferences bypass reveal animations.
 - All 27 detail components passed a server render smoke check (one H1, actual clinic phone link, no placeholder number). Production build and scoped service-page ESLint passed.
 - Extractions desktop hero and iPhone SE 375px hero were visually checked in Chrome. Other pages share the same responsive components; this was not a full physical-device/browser matrix.
+
+## Inquiry routing and form delivery — December 5, 2026
+
+- Appointment, inquiry and contact navigation links target `/#send-message`, the form itself, so mobile users skip the contact-information card. Explicit phone links still call the clinic.
+- Repeat navigation to the same hash scrolls back to the form.
+- FormSubmit AJAX delivery targets `highlandhillsdental@rogers.com`, with pending, accepted and error states. Errors preserve the entered fields.
+- Clinic inbox activation and end-to-end delivery remain required; no live test message was sent. API acceptance does not verify inbox delivery. This supersedes earlier mailto-only notes above.

@@ -21,5 +21,5 @@
 - Shared legacy colours: src/index.css. Stitch homepage styling: src/clinic.css. Shared contact details: src/clinicDetails.js. Routes: src/App.jsx.
 - Preserve all existing inline SVG elements and src/assets/icons files exactly unless the user explicitly requests an icon change. Do not substitute Stitch service/menu icons.
 - Stitch images in public/images/stitch are demo assets from the user export; confirm staff identity, real photography and testimonial authenticity before publication.
-- The appointment form currently prepares a mailto draft; do not claim a booking or email was sent. Server-side form delivery is not configured.
+- The inquiry form uses FormSubmit to forward to highlandhillsdental@rogers.com. Inbox activation and end-to-end delivery verification are still required. Do not claim confirmed email delivery or a booking based only on API acceptance. General inquiries only; do not collect sensitive health details.
 - Use npm run build to verify UI changes. Check the affected desktop and mobile layouts when browser tooling is available.

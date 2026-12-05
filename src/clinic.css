@@ -658,3 +658,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 /* A single featured clinician on the homepage. */
 #team .clinic-team-grid.clinic-team-featured { grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 440px; margin-inline: auto; }
 .clinic-home #team .clinic-team-featured .clinic-home-team-card:last-child { grid-column: auto; width: 100%; }
+
+.clinic-form-card .clinic-form-note { margin-bottom: 22px; }
+.clinic-button:disabled { cursor: wait; opacity: .7; transform: none; }

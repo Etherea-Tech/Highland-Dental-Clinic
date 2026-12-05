@@ -3,9 +3,9 @@ import { ArrowRight, Phone } from "lucide-react";
 import { clinic } from "../../clinicDetails";
 
 export function ServiceActions({ callFirst = false }) {
-  const appointment = <Link key="appointment" to="/#contact" className="clinic-button">Request an Appointment<ArrowRight size={18} aria-hidden="true" /></Link>;
+  const appointment = <Link key="appointment" to="/#send-message" className="clinic-button">Request an Appointment<ArrowRight size={18} aria-hidden="true" /></Link>;
   const call = <a key="call" href={clinic.phoneHref} className={callFirst ? "clinic-button" : "clinic-general-phone"}><Phone size={18} aria-hidden="true" />Call {clinic.phone}</a>;
-  return <div className="clinic-emergency-hero-actions">{callFirst ? [call, <Link key="appointment" to="/#contact" className="clinic-general-phone">Request an Appointment<ArrowRight size={18} aria-hidden="true" /></Link>] : [appointment, call]}</div>;
+  return <div className="clinic-emergency-hero-actions">{callFirst ? [call, <Link key="appointment" to="/#send-message" className="clinic-general-phone">Request an Appointment<ArrowRight size={18} aria-hidden="true" /></Link>] : [appointment, call]}</div>;
 }
 
 export function ServiceHero({ title, breadcrumb, category, categoryHref, description, image, imageAlt, icon }) {

@@ -3,19 +3,39 @@ import { Phone, Mail, MapPin, Clock, ArrowRight } from "lucide-react";
 import { clinic } from "../clinicDetails";
 
 export default function ContactUs() {
-  const [draftReady, setDraftReady] = useState(false);
-  const handleSubmit = (event) => {
+  const [submission, setSubmission] = useState("idle");
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    const fields = new FormData(event.currentTarget);
-    const body = [
-      `Name: ${fields.get("firstName")} ${fields.get("lastName")}`,
-      `Email: ${fields.get("email")}`,
-      `Phone: ${fields.get("phone")}`,
-      `Reason: ${fields.get("inquiryType")}`,
-      "", fields.get("message"),
-    ].join("\n");
-    window.location.href = `mailto:${clinic.email}?subject=${encodeURIComponent("Website appointment request")}&body=${encodeURIComponent(body)}`;
-    setDraftReady(true);
+    if (submission === "sending") return;
+    const form = event.currentTarget;
+    const fields = new FormData(form);
+    if (fields.get("_honey")) return;
+    setSubmission("sending");
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${clinic.email}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: `${fields.get("firstName")} ${fields.get("lastName")}`,
+          email: fields.get("email"),
+          phone: fields.get("phone"),
+          reason: fields.get("inquiryType"),
+          message: fields.get("message"),
+          _subject: "Highland Hills Dental Centre — website inquiry",
+          _template: "table",
+          _honey: fields.get("_honey"),
+        }),
+        signal: AbortSignal.timeout(20000),
+      });
+      const result = await response.json();
+      if (!response.ok || (result.success !== true && result.success !== "true")) {
+        throw new Error("Submission was not accepted");
+      }
+      setSubmission("success");
+      form.reset();
+    } catch {
+      setSubmission("error");
+    }
   };
 
   return (
@@ -36,9 +56,11 @@ export default function ContactUs() {
             </div>
             <div className="clinic-contact-hours"><h4><Clock size={17} aria-hidden="true" />Clinic hours</h4><dl>{clinic.hours.map(([day, hours]) => <div key={day}><dt>{day}</dt><dd>{hours}</dd></div>)}</dl></div>
           </aside>
-          <div className="clinic-form-card">
-            <h3>Send us a Message</h3>
-            <form onSubmit={handleSubmit}>
+          <div id="send-message" className="clinic-form-card" role="region" aria-labelledby="message-form-title">
+            <h3 id="message-form-title">Send us a Message</h3>
+            <p className="clinic-form-note">For appointments and general inquiries. Please do not include medical records or sensitive health information. Messages are processed by FormSubmit and forwarded to {clinic.email}.</p>
+            <form onSubmit={handleSubmit} aria-busy={submission === "sending"}>
+              <div hidden aria-hidden="true"><label>Leave this field blank<input name="_honey" tabIndex={-1} autoComplete="off" /></label></div>
               <div className="clinic-form-grid">
                 <label htmlFor="firstName">First name<input id="firstName" name="firstName" autoComplete="given-name" placeholder="John" required /></label>
                 <label htmlFor="lastName">Last name<input id="lastName" name="lastName" autoComplete="family-name" placeholder="Doe" required /></label>
@@ -49,8 +71,9 @@ export default function ContactUs() {
                 {["General Checkup", "Dental Emergency", "Cosmetic / Braces", "Other Inquiry"].map((reason, index) => <label key={reason}><input type="radio" name="inquiryType" value={reason} defaultChecked={index === 0} /><span>{reason}</span></label>)}
               </div></fieldset>
               <label htmlFor="message">How can we help you today?<textarea id="message" name="message" rows={4} placeholder="Let us know your preferred appointment times. Please avoid including sensitive health details." required /></label>
-              <button type="submit" className="clinic-button clinic-button-large">Prepare Appointment Request <ArrowRight size={18} aria-hidden="true" /></button>
-              {draftReady && <p role="status" className="clinic-form-status">Your email draft is ready. Send it from your email app, or call {clinic.phone} if the app did not open. Your appointment is confirmed only after our team contacts you.</p>}
+              <button type="submit" className="clinic-button clinic-button-large" disabled={submission === "sending"}>{submission === "sending" ? "Sending…" : "Send Message"} <ArrowRight size={18} aria-hidden="true" /></button>
+              {submission === "success" && <p role="status" className="clinic-form-status">Your request has been received by the messaging service for forwarding to our clinic. An appointment is confirmed only after our team contacts you.</p>}
+              {submission === "error" && <p role="alert" className="clinic-form-status">We couldn’t confirm your message was received. Your details are still here so you can try again, or email <a href={`mailto:${clinic.email}`}>{clinic.email}</a> or call <a href={clinic.phoneHref}>{clinic.phone}</a>.</p>}
             </form>
           </div>
         </div>

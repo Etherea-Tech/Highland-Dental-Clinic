@@ -46,7 +46,7 @@ export default function HeroSection() {
           <p className="clinic-eyebrow">Welcome to Highland Hills Dental Centre</p>
           <h1 id="hero-title">Caring for your smile.<br /><span>Caring for you.</span></h1>
           <p className="clinic-hero-description">We combine advanced technology with exceptional comfort to give you the smile you deserve. Personalized dental care for your whole family, right here in Kitchener.</p>
-          <Link to="/#contact" className="clinic-button clinic-button-large">Request an Appointment <ArrowRight size={18} aria-hidden="true" /></Link>
+          <Link to="/#send-message" className="clinic-button clinic-button-large">Request an Appointment <ArrowRight size={18} aria-hidden="true" /></Link>
         </div>
         <div
           className="clinic-hero-image clinic-hero-carousel"

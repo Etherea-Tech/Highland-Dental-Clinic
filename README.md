@@ -33,7 +33,7 @@ The testimonials use three equal-height cards with up to eight visible lines, pr
 
 Homepage styles live in `src/clinic.css`. Contact details and opening hours are shared through `src/clinicDetails.js`. Sub-service content and its custom icons remain in place. The homepage uses the fonts from Stitch (Plus Jakarta Sans and Inter); legacy service pages retain Poppins.
 
-The form currently prepares an email draft. Direct email delivery remains a follow-up task; it does not submit a confirmed booking. No server-side mail delivery or appointment scheduling service is configured.
+The contact form submits general inquiries through FormSubmit to `highlandhillsdental@rogers.com`. The recipient must activate the form using the email FormSubmit sends after the first submission. The integration is configured locally; inbox delivery has not been verified. Appointment requests are confirmed only when the clinic replies. Do not collect sensitive health details through this general inquiry form.
 
 ## Comparison snapshots
 
@@ -46,7 +46,7 @@ The form currently prepares an email draft. Direct email delivery remains a foll
 - Confirm staff names, biographies, credentials, and photography. The homepage uses the user-supplied clinic, treatment, and staff images; unused Stitch demo assets are retained separately.
 - Reviews and ratings were checked on Google Maps on November 13, 2026; full displayed review text and profile images were supplied by the user. They are static, not a live feed.
 - Confirm phone, email, address, opening hours, social profiles, and emergency arrangements with the clinic. The homepage uses the archive/footer details consistently and does not promise 24/7 or guaranteed same-day treatment.
-- Connect the appointment form to the chosen delivery or booking service if an email-draft flow is not desired.
+- Activate FormSubmit in the clinic inbox and verify a complete delivery before launch. Review the service for the clinic’s intended use; submissions must exclude sensitive health information.
 - Domain recovery/ownership and final hosting have not been handled.
 
 ## Reference

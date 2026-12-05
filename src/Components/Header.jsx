@@ -1086,7 +1086,7 @@ const Header = () => {
 
   const links = [
     ["Home", "/"], ["Emergency Care", "/#emergency"],
-    ["Our Team", "/#team"], ["Reviews", "/#reviews"], ["Contact Us", "/#contact"],
+    ["Our Team", "/#team"], ["Reviews", "/#reviews"], ["Contact Us", "/#send-message"],
   ];
 
   return (
@@ -1126,7 +1126,7 @@ const Header = () => {
         </nav>
         <div className="clinic-header-actions">
           <a href="tel:+15195789826" className="clinic-button clinic-button-soft clinic-header-phone" aria-label="Call Highland Hills Dental Centre at (519) 578-9826"><Phone size={17} aria-hidden="true" /><span>Call Us · (519) 578-9826</span></a>
-          <Link to="/#contact" className="clinic-button clinic-header-booking" onClick={closeMenus}>Request an Appointment</Link>
+          <Link to="/#send-message" className="clinic-button clinic-header-booking" onClick={closeMenus}>Request an Appointment</Link>
           <button className="clinic-menu-toggle" aria-label={isMobileMenuOpen ? "Close navigation" : "Open navigation"} aria-expanded={isMobileMenuOpen} aria-controls="clinic-mobile-nav" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
             {isMobileMenuOpen ? <X size={25} /> : <Menu size={25} />}
           </button>
@@ -1138,7 +1138,7 @@ const Header = () => {
           <details><summary>Services</summary>
             {serviceCategories.map((category) => <div key={category.category} className="clinic-mobile-category"><p>{category.category}</p>{category.items.map((service) => <Link key={service.href} to={service.href} onClick={closeMenus}><span className="clinic-menu-icon" aria-hidden="true">{service.icon}</span>{service.name}</Link>)}</div>)}
           </details>
-          <Link to="/#contact" className="clinic-button" onClick={closeMenus}>Request an Appointment</Link>
+          <Link to="/#send-message" className="clinic-button" onClick={closeMenus}>Request an Appointment</Link>
         </nav>
       )}
     </header>

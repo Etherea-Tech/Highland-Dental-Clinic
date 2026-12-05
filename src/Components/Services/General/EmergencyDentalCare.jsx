@@ -83,7 +83,7 @@ const EmergencyDentalCare = () => {
               <p className="clinic-hero-description">At Highland Hills Dental Centre, we understand that dental emergencies can happen at any time. Our dedicated team is here to provide you with prompt and compassionate emergency dental care when you need it most.</p>
               <div className="clinic-emergency-hero-actions">
                 <a href={clinic.phoneHref} className="clinic-button clinic-button-large"><Phone size={18} aria-hidden="true" />Call {clinic.phone}</a>
-                <Link to="/#contact" className="clinic-general-phone">Request an Appointment <ArrowRight size={18} aria-hidden="true" /></Link>
+                <Link to="/#send-message" className="clinic-general-phone">Request an Appointment <ArrowRight size={18} aria-hidden="true" /></Link>
               </div>
               <p className="clinic-emergency-hours">Contact our clinic during opening hours to discuss urgent care and appointment availability.</p>
             </div>
@@ -207,7 +207,7 @@ const EmergencyDentalCare = () => {
               <p>If you're experiencing a dental emergency, don't hesitate to reach out. We prioritize emergency cases and will do our best to accommodate you as soon as possible.</p>
             </div>
             <div className="clinic-general-booking-actions">
-              <Link to="/#contact" className="clinic-button clinic-button-large">Request an Appointment <ArrowRight size={18} aria-hidden="true" /></Link>
+              <Link to="/#send-message" className="clinic-button clinic-button-large">Request an Appointment <ArrowRight size={18} aria-hidden="true" /></Link>
               <a href={clinic.phoneHref} className="clinic-general-phone"><Phone size={17} aria-hidden="true" />Call {clinic.phone}</a>
             </div>
           </div>
