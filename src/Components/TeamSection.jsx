@@ -11,10 +11,10 @@ const TeamSection = () => (
         <h2 id="team-title">Our Dedicated <span>Team</span></h2>
         <p>Personalized care starts with people who take the time to get to know you.</p>
       </div>
-      <div className="clinic-team-grid">
-        {teamMembers.map((member) => (
+      <div className="clinic-team-grid clinic-team-featured">
+        {teamMembers.filter((member) => member.id === "dr-paridhi-bassi").map((member) => (
           <article className="clinic-team-card clinic-home-team-card" key={member.id}>
-            <div className="clinic-team-photo"><img src={member.image} srcSet={member.imageSrcSet} sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 1099px) calc((100vw - 86px) / 2), 350px" alt={member.name} style={{ objectPosition: member.imagePosition }} width="512" height="512" loading="lazy" /></div>
+            {member.image && <div className="clinic-team-photo"><img src={member.image} srcSet={member.imageSrcSet} sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 1099px) calc((100vw - 86px) / 2), 350px" alt={member.name} style={{ objectPosition: member.imagePosition }} width="512" height="512" loading="lazy" /></div>}
             <div className="clinic-team-details">
               <p className="clinic-team-specialty">{member.specialty}</p>
               <h3>{member.name}</h3><p className="clinic-team-role">{member.role}</p>

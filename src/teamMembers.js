@@ -15,8 +15,6 @@ export const teamMembers = [
     name: "Vesna B",
     role: "Hygienist",
     specialty: "Dental Hygiene",
-    image: "/images/clinic/Vesna.jpeg",
-    imageSrcSet: "/images/responsive/Vesna-480.jpg 480w, /images/responsive/Vesna-960.jpg 960w",
     imagePosition: "80% center",
   },
   {
@@ -25,8 +23,6 @@ export const teamMembers = [
     name: "Kimberley R",
     role: "Hygienist",
     specialty: "Dental Hygiene",
-    image: "/images/clinic/Kimberly.jpeg",
-    imageSrcSet: "/images/responsive/Kimberly-480.jpg 480w, /images/responsive/Kimberly-960.jpg 960w",
     imagePosition: "80% center",
   },
 ];
