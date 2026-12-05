@@ -1,3 +1,4 @@
+import { useRef, useState } from "react";
 import GoogleRating from "./GoogleRating";
 import { clinic } from "../clinicDetails";
 import { FcGoogle } from "react-icons/fc";
@@ -5,6 +6,23 @@ import { FaQuoteLeft } from "react-icons/fa";
 import { ArrowRight, Star } from "lucide-react";
 
 const Testimonials = () => {
+  const reviewTrack = useRef(null);
+  const [activeReview, setActiveReview] = useState(0);
+  const scrollToReview = (index) => {
+    const track = reviewTrack.current;
+    const card = track?.children[index];
+    if (!card) return;
+    track.scrollTo({
+      left: card.offsetLeft - track.children[0].offsetLeft,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  };
+  const updateActiveReview = () => {
+    const track = reviewTrack.current;
+    const first = track.children[0];
+    const spacing = track.children[1].offsetLeft - first.offsetLeft;
+    if (spacing > 0) setActiveReview(Math.max(0, Math.min(track.children.length - 1, Math.round(track.scrollLeft / spacing))));
+  };
   // Verified on Google Maps, sorted Newest, on November 13, 2026.
   // Full review text supplied by the user; ratings verified on Google.
   const testimonials = [
@@ -38,7 +56,7 @@ const Testimonials = () => {
           <div><p className="clinic-eyebrow">Testimonials</p><h2 id="reviews-title">Trusted by <span>Patients</span></h2><p>A few recent words from our patients on Google.</p></div>
           <GoogleRating />
         </div>
-        <div className="clinic-reviews-grid">
+        <div id="clinic-review-slides" className="clinic-reviews-grid" ref={reviewTrack} onScroll={updateActiveReview}>
           {testimonials.map((testimonial) => (
             <article key={testimonial.id} className="clinic-review-card">
               <FaQuoteLeft className="clinic-review-quote" aria-hidden="true" />
@@ -53,6 +71,14 @@ const Testimonials = () => {
               </div>
             </article>
           ))}
+        </div>
+        <div className="clinic-review-controls" role="group" aria-label="Review slider controls">
+          <button type="button" aria-label="Previous review" aria-controls="clinic-review-slides" disabled={activeReview === 0} onClick={() => scrollToReview(activeReview - 1)}>‹</button>
+          <div className="clinic-review-dots">
+            {testimonials.map((testimonial, index) => <button key={testimonial.id} type="button" aria-label={`Show review ${index + 1} by ${testimonial.name}`} aria-current={activeReview === index ? "true" : undefined} aria-controls="clinic-review-slides" onClick={() => scrollToReview(index)}><span /></button>)}
+          </div>
+          <span className="sr-only" aria-live="polite">Review {activeReview + 1} of {testimonials.length}</span>
+          <button type="button" aria-label="Next review" aria-controls="clinic-review-slides" disabled={activeReview === testimonials.length - 1} onClick={() => scrollToReview(activeReview + 1)}>›</button>
         </div>
         <div className="clinic-section-action"><a className="clinic-button clinic-button-slate" href={clinic.mapUrl} target="_blank" rel="noreferrer">Read Google Reviews <ArrowRight size={18} aria-hidden="true" /></a></div>
       </div>

@@ -60,3 +60,10 @@ Exam-page refinements: breadcrumb now reads Dental Exam & Cleaning; hero icon re
 - Repeat navigation to the same hash scrolls back to the form.
 - FormSubmit AJAX delivery targets `highlandhillsdental@rogers.com`, with pending, accepted and error states. Errors preserve the entered fields.
 - Clinic inbox activation and end-to-end delivery remain required; no live test message was sent. API acceptance does not verify inbox delivery. This supersedes earlier mailto-only notes above.
+
+## Mobile reviews slider — December 5, 2026
+
+- Below 600px, reviews use a horizontal scroll-snap track with one full-width card at a time, previous/next buttons and review-selection dots. No automatic advancement. Reduced-motion preference disables smooth scrolling.
+- Checked at 390px: next button advances to review 2; final dot selects review 3 and disables Next. At 320px, card width matches the track and there is no page overflow.
+- At 1440px, the three-column grid remains and slider controls are hidden.
+- Production build, scoped testimonial ESLint and whitespace checks pass. Emergency panel call button uses a contrasting white background with slate text.
