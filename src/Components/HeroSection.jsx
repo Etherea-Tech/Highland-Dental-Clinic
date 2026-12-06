@@ -72,6 +72,7 @@ export default function HeroSection() {
       </div>
       <div className="clinic-container clinic-hero-background-content">
         <div className="clinic-hero-copy">
+          <div className="clinic-hero-rating"><GoogleRating /></div>
           <p className="clinic-eyebrow">{activeSlide.eyebrow || "Welcome to Highland Hills Dental Centre"}</p>
           <h1 id="hero-title">{activeSlide.heading || "Caring for your smile."}<br /><span>{activeSlide.accent || "Caring for you."}</span></h1>
           {activeSlide.features && <ul className="clinic-hero-features" aria-label="Patient services">{activeSlide.features.map((feature) => (
@@ -84,7 +85,6 @@ export default function HeroSection() {
           ))}</ul>}
           <p className="clinic-hero-description">{activeSlide.description || "We combine advanced technology with exceptional comfort to give you the smile you deserve. Personalized dental care for your whole family, right here in Kitchener."}</p>
           <Link to="/#send-message" className="clinic-button clinic-button-large">Request an Appointment <ArrowRight size={18} aria-hidden="true" /></Link>
-          <div className="clinic-hero-rating"><GoogleRating /></div>
         </div>
       </div>
       <div className="clinic-container clinic-hero-controls" role="group" aria-label="Choose a hero image">

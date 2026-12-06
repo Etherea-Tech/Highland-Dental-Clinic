@@ -432,9 +432,20 @@ html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 .clinic-team-credentials li + li { margin-top: 10px; }
 .clinic-team-credentials li::marker { color: var(--clinic-teal); }
 .clinic-staff-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-.clinic-staff-card { text-align: center; }
-.clinic-staff-card .clinic-team-details { justify-content: center; min-height: 144px; gap: 8px; }
-.clinic-staff-card .clinic-team-role { color: var(--clinic-teal); font-size: 14px; }
+.clinic-staff-card { --staff-accent: #34768a; --staff-wash: #e9f3f5; position: relative; text-align: left; border-radius: 20px; box-shadow: 0 10px 30px -24px rgb(38 54 74 / 35%); background: #fefefe; }
+.clinic-staff-card[data-role="Dentist"] { --staff-accent: #4a597a; --staff-wash: #edf0f6; }
+.clinic-staff-card[data-role="Operation Lead"] { --staff-accent: #68604f; --staff-wash: #f4f1eb; }
+.clinic-staff-card[data-role="Dental Assistant"] { --staff-accent: #946044; --staff-wash: #f8eee7; }
+.clinic-staff-card[data-role="Front Desk"] { --staff-accent: #75618e; --staff-wash: #f1edf7; }
+.clinic-staff-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 18px 20px 10px; background: linear-gradient(135deg, var(--staff-wash), #fefefe); }
+.clinic-staff-role-label { display: inline-flex; align-items: center; gap: 7px; max-width: 130px; padding-top: 8px; color: var(--staff-accent); font-size: 10px; font-weight: 750; text-transform: uppercase; letter-spacing: .1em; line-height: 1.6; }
+.clinic-staff-role-label svg { flex-shrink: 0; }
+.clinic-staff-monogram { display: grid; place-items: center; flex-shrink: 0; width: 46px; height: 48px; border: 1px solid color-mix(in srgb, var(--staff-accent) 20%, transparent); border-radius: 18px 18px 6px 18px; color: var(--staff-accent); background: rgb(255 255 255 / 70%); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 650; letter-spacing: -.04em; }
+.clinic-staff-card .clinic-team-details { justify-content: flex-start; min-height: 88px; gap: 0; padding: 4px 20px 18px; }
+.clinic-staff-card .clinic-team-details h3 { font-size: 18px; line-height: 1.4; letter-spacing: -.025em; }
+.clinic-staff-card .clinic-team-role { margin: 0; padding-top: 6px; color: #66717c; font-size: 10px; line-height: 1.5; }
+@media (hover: hover) { .clinic-staff-card:hover { border-color: var(--staff-accent); box-shadow: 0 16px 34px -24px rgb(38 54 74 / 45%); } }
+
 .clinic-team-page :is(a,button):focus-visible { outline: 3px solid var(--clinic-teal); outline-offset: 4px; }
 @media (max-width: 1099px) {
   .clinic-staff-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -605,7 +616,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 .clinic-home .clinic-review-card .clinic-review-quote { color: #e0edef; }
 .clinic-home .clinic-review-card :is(.clinic-review-more,.clinic-review-author h3) { color: var(--clinic-slate); }
 .clinic-home .clinic-review-more { color: var(--clinic-teal); min-height: 44px; margin-bottom: 16px; }
-.clinic-home .clinic-review-author { border-color: var(--clinic-border); }
+.clinic-home .clinic-review-card .clinic-review-author { border-color: var(--clinic-border); }
 .clinic-home .clinic-review-author h3 { font-size: 14px; }
 .clinic-home .clinic-review-author > div > span { font-size: 12px; }
 .clinic-home .clinic-review-card a:focus-visible { outline-color: var(--clinic-teal); }
@@ -725,8 +736,14 @@ html { scroll-behavior: smooth; scroll-padding-top: 110px; }
   .clinic-hero-feature-copy { gap: 3px; }
 }
 
-.clinic-hero-rating { margin-top: 24px; }
-.clinic-hero-rating .clinic-rating { background: #f3f8f9; box-shadow: 0 6px 24px rgb(0 0 0 / 12%); }
+.clinic-hero-rating { margin-bottom: 28px; }
+.clinic-hero-rating .clinic-rating { background: rgb(255 255 255 / 12%); border: 1px solid rgb(255 255 255 / 38%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 16%), 0 8px 32px rgb(0 0 0 / 14%); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); }
+.clinic-hero-rating :is(.clinic-rating-score,.clinic-rating-label) { color: #fefefe; }
+.clinic-hero-rating .clinic-rating-stars { color: #b3e6ec; }
+.clinic-hero-rating .clinic-rating-count { color: #e1ebf1; }
+.clinic-hero-rating .clinic-rating-logo { border-color: rgb(255 255 255 / 28%); }
+.clinic-hero-rating .clinic-rating:hover { background: rgb(255 255 255 / 20%); border-color: #b3e6ec; }
+@supports not (backdrop-filter: blur(18px)) { .clinic-hero-rating .clinic-rating { background: rgb(38 54 74 / 90%); } }
 @media (max-width: 359px) {
   .clinic-hero-rating .clinic-rating { gap: 8px; padding: 12px; }
   .clinic-hero-rating .clinic-rating-label, .clinic-hero-rating .clinic-rating-count { font-size: 10px; }

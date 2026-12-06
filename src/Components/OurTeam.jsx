@@ -1,7 +1,15 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Award, GraduationCap } from "lucide-react";
+import { Award, GraduationCap, Stethoscope, Sparkles, HeartHandshake, ClipboardCheck, Headphones } from "lucide-react";
+
+const staffRoleIcons = {
+  Dentist: Stethoscope,
+  Hygienist: Sparkles,
+  "Dental Assistant": HeartHandshake,
+  "Operation Lead": ClipboardCheck,
+  "Front Desk": Headphones,
+};
 
 const OurTeam = () => {
   const [bioExpanded, setBioExpanded] = useState(false);
@@ -107,19 +115,27 @@ const OurTeam = () => {
             <p>The friendly faces dedicated to making your visit as smooth and comfortable as possible.</p>
           </div>
           <div className="clinic-staff-grid">
-            {staff.map((member) => (
+            {staff.map((member) => {
+              const RoleIcon = staffRoleIcons[member.role];
+              return (
               <motion.article
                 key={member.id}
                 id={member.id}
                 whileHover={{ y: -4 }}
                 className="clinic-team-card clinic-staff-card"
+                data-role={member.role}
               >
+                <div className="clinic-staff-card-top">
+                  <span className="clinic-staff-role-label"><RoleIcon size={15} strokeWidth={1.8} aria-hidden="true" />{member.role}</span>
+                  <span className="clinic-staff-monogram" aria-hidden="true">{member.name.replace(/^Dr\.\s*/, "").split(/\s+/).filter((part) => !part.startsWith("(")).map((part) => part[0]).filter((_, index, initials) => index === 0 || index === initials.length - 1).join("")}</span>
+                </div>
                 <div className="clinic-team-details">
                   <h3>{member.name}</h3>
-                  <p className="clinic-team-role">{member.role}</p>
+                  <p className="clinic-team-role">Highland Hills Dental Centre</p>
                 </div>
               </motion.article>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
