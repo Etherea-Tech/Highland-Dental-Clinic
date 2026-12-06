@@ -61,6 +61,6 @@ Responsive JPEG variants in `public/images/responsive` let the browser choose sm
 
 ## Search metadata
 
-`src/seo.js` defines the current production origin (`https://highland-dental-clinic.netlify.app`) and metadata for all 34 routes. Change that origin and the Sitemap URL in `public/robots.txt` together when moving to a permanent clinic domain. `scripts/seo-build.js` emits route HTML metadata and `sitemap.xml` during the Vite build. `PageMetadata.jsx` updates metadata during client navigation. Page bodies still render in React.
+`src/seo.js` defines the current production origin (`https://highland-dental-clinic.netlify.app`) and metadata for all 28 current routes. Change that origin and the Sitemap URL in `public/robots.txt` together when moving to a permanent clinic domain. `scripts/seo-build.js` emits route HTML metadata and `sitemap.xml` during the Vite build. `PageMetadata.jsx` updates metadata during client navigation. Page bodies still render in React.
 
 The December 5 local production-preview Lighthouse SEO audit scored 100/100; the deployed homepage scored 91/100 before these changes. After deployment, rerun Lighthouse on the live URL and submit `/sitemap.xml` through the clinic’s verified Google Search Console property. No ranking guarantee is implied.

@@ -21,22 +21,16 @@ const pageNames = {
   "/services/complex-dental-extractions": "Complex Dental Extractions",
   "/services/dental-implant-placement": "Dental Implant Placement",
   "/services/bone-grafting-procedures": "Bone Grafting Procedures",
-  "/services/management-of-oral-pathology": "Management Of Oral Pathology",
-  "/services/surgical-exposure-of-teeth": "Surgical Exposure of Teeth",
   "/services/veneers-and-bonding": "Veneers and Bonding",
   "/services/black-triangle-and-diastema-closure": "Black Triangle and Diastema Closure",
   "/services/tooth-whitening": "Tooth Whitening",
-  "/services/braces": "Braces",
   "/services/invisalign": "Invisalign",
   "/services/tmj-tmd-treatment": "TMJ / TMD Treatment",
   "/services/oral-appliance-therapy": "Oral Appliance Therapy",
   "/services/bruxism": "Bruxism",
   "/services/myobrace": "Myobrace",
-  "/services/general-anesthesia": "General Anesthesia",
-  "/services/intravenous-sedation": "Intravenous Sedation",
   "/services/nitrous-oxide-sedation": "Nitrous Oxide Sedation",
   "/services/local-anesthesia": "Local Anesthesia",
-  "/services/oral-sedation": "Oral Sedation"
 };
 
 export const seoPages = Object.fromEntries(Object.entries(pageNames).map(([path, name]) => [path, {
@@ -48,7 +42,7 @@ export const seoPages = Object.fromEntries(Object.entries(pageNames).map(([path,
 
 export function getPageSeo(pathname) {
   const path = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
-  return { ...(seoPages[path] || seoPages["/"]), canonical: `${siteOrigin}${path}`, robots: seoPages[path] ? "index, follow" : "noindex, follow" };
+  return { ...(seoPages[path] || { title: `Page not found | ${clinic.name}`, description: "This page is no longer available. Explore our current dental services or contact Highland Hills Dental Centre." }), canonical: `${siteOrigin}${path}`, robots: seoPages[path] ? "index, follow" : "noindex, follow" };
 }
 
 export const clinicStructuredData = {

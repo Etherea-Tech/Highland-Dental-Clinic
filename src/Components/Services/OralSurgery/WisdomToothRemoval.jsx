@@ -56,7 +56,7 @@ const WisdomToothRemoval = () => {
     },
     {
       title: "Anesthesia",
-      desc: "Local or general anesthesia is administered to ensure your comfort during the procedure.",
+      desc: "Local anesthesia is administered to ensure your comfort during the procedure.",
       icon: <Heart className="w-6 h-6" />
     },
     {

@@ -68,7 +68,7 @@ export default function ContactUs() {
                 <label htmlFor="phone">Phone number<input id="phone" type="tel" name="phone" autoComplete="tel" placeholder="(519) 000-0000" required /></label>
               </div>
               <fieldset><legend>Reason for inquiry</legend><div className="clinic-inquiry-options">
-                {["General Checkup", "Dental Emergency", "Cosmetic / Braces", "Other Inquiry"].map((reason, index) => <label key={reason}><input type="radio" name="inquiryType" value={reason} defaultChecked={index === 0} /><span>{reason}</span></label>)}
+                {["General Checkup", "Dental Emergency", "Cosmetic / Invisalign", "Other Inquiry"].map((reason, index) => <label key={reason}><input type="radio" name="inquiryType" value={reason} defaultChecked={index === 0} /><span>{reason}</span></label>)}
               </div></fieldset>
               <label htmlFor="message">How can we help you today?<textarea id="message" name="message" rows={4} placeholder="Let us know your preferred appointment times. Please avoid including sensitive health details." required /></label>
               <button type="submit" className="clinic-button clinic-button-large" disabled={submission === "sending"}>{submission === "sending" ? "Sending…" : "Send Message"} <ArrowRight size={18} aria-hidden="true" /></button>

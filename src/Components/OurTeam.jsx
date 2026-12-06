@@ -10,7 +10,8 @@ const OurTeam = () => {
       id: "dr-paridhi-bassi",
       name: "Dr. Paridhi Bassi",
       role: "Principal Dentist, BDS DMD",
-      image: "/images/clinic/Dr.Bassi.jpeg",
+      image: "/images/clinic/dr-bassi-black-scrubs.jpg",
+      imageSrcSet: "/images/responsive/dr-bassi-black-scrubs-480.jpg 480w, /images/responsive/dr-bassi-black-scrubs-960.jpg 960w",
       shortBio: "Dr. Paridhi Bassi is the principal dentist at Highland Hills Dental Centre. She earned her DMD from Temple University and provides general dentistry, with a growing focus on airway health for children and adults.",
       bio: "Dr. Paridhi Bassi received her Doctor of Dental Medicine (DMD) degree from Temple University, Philadelphia (2016) and has a Bachelor of Dental Surgery (BDS) degree from India. Dr. Bassi practiced General Dentistry for 5 years in India and migrated to Canada in 2012. After pursuing further education in the United States, Dr. Bassi has been practicing General Dentistry in North America since 2016. She is passionate about dentistry and believes in creating beautiful and healthy smiles. Besides General Dentistry, she is developing her expertise in Airway Focused Dentistry for kids and adults. Dr. Bassi is a family woman who loves spending time with her two sons and their activities and enjoys cooking and music.",
       education: [
@@ -33,17 +34,18 @@ const OurTeam = () => {
     { id: "dr-jolanta-kolkiewicz", name: "Dr. Jolanta Kolkiewicz", role: "Dentist" },
     { id: "dr-mithun-ravindranath", name: "Dr. Mithun Ravindranath", role: "Dentist" },
     { id: "dr-sahil-khanna", name: "Dr. Sahil Khanna", role: "Dentist" },
+    { id: "dr-sudha-subbanna", name: "Dr. Sudha Subbanna", role: "Dentist" },
     { id: "navjot-bassi", name: "Navjot (Navi) Bassi", role: "Operation Lead" },
-    { id: "kimberley-r", name: "Kimberley Young", role: "Hygienist" },
     { id: "vesna-b", name: "Vesna Baleta", role: "Hygienist" },
-    { id: "sarah-buntiya", name: "Sarah Buntiya", role: "Hygienist" },
+    { id: "kimberley-r", name: "Kimberley Young", role: "Hygienist" },
+    { id: "sara-pantea", name: "Sara Pantea", role: "Hygienist" },
+    { id: "shea-marie-hodgkinson", name: "Shea-Marie Hodgkinson", role: "Dental Assistant" },
+    { id: "maqsooda-gulbahari", name: "Maqsooda Gulbahari", role: "Dental Assistant" },
     { id: "shraddha-lathiya", name: "Shraddha Lathiya", role: "Dental Assistant" },
     { id: "rajita-dhiman", name: "Rajita Dhiman", role: "Dental Assistant" },
-    { id: "maqsooda-gulbahari", name: "Maqsooda Gulbahari", role: "Dental Assistant" },
-    { id: "alice-darla", name: "Alice Darla", role: "Dental Assistant" },
-    { id: "anny", name: "Anny", role: "Front Desk" },
+    { id: "aene", name: "Aene", role: "Front Desk" },
     { id: "nabba", name: "Nabba", role: "Front Desk" },
-    { id: "sharron", name: "Sharron", role: "Front Desk" },
+    { id: "charan", name: "Charan", role: "Front Desk" },
     { id: "devyanshi", name: "Devyanshi", role: "Front Desk" },
   ];
 
@@ -61,7 +63,7 @@ const OurTeam = () => {
           {doctors.map((doc) => (
             <article className="clinic-team-profile" key={doc.id} id={doc.id}>
               <div className="clinic-team-profile-photo">
-                <img src={doc.image} alt={doc.name} width="320" height="400" style={{ objectPosition: "68% center" }} />
+                <img src={doc.image} srcSet={doc.imageSrcSet} sizes="(max-width: 599px) 256px, 320px" alt={doc.name} width="320" height="400" style={{ objectPosition: "50% center" }} />
               </div>
               <div className="clinic-team-profile-copy">
                 <h2>{doc.name}</h2>

@@ -34,15 +34,15 @@ const Navigation = () => {
   const menuItems = [
     { name: 'HOME', href: '#' },
     { name: 'ABOUT US', href: '#' },
-    { 
-      name: 'SERVICES', 
+    {
+      name: 'SERVICES',
       dropdown: true,
       submenu: [
         {
           name: 'General Dentistry',
           items: [
             { name: 'Dental Exam and Cleaning', href: '/services/dental-exam-and-cleaning' },
-            { name: 'Emergency Dental Care', href: '/services/emergency-dental-care' },
+
             { name: 'Tooth Coloured Restorations', href: '/services/tooth-coloured-restorations' },
             { name: 'Root Canals', href: '/services/root-canals' },
             { name: 'Extractions', href: '/services/extractions' },
@@ -57,9 +57,7 @@ const Navigation = () => {
             { name: 'Complex Dental Extractions', href: '/services/complex-dental-extractions' },
             { name: 'Dental Implant Placement', href: '/services/dental-implant-placement' },
             { name: 'Bone Grafting Procedures', href: '/services/bone-grafting-procedures' },
-            { name: 'Management of Oral Pathology', href: '/services/management-of-oral-pathology' },
-            { name: 'Surgical Exposure of Teeth', href: '/services/surgical-exposure-of-teeth' }
-          ]
+                      ]
         },
         {
           name: 'Cosmetic Dentistry',
@@ -72,7 +70,7 @@ const Navigation = () => {
         {
           name: 'Orthodontics',
           items: [
-            { name: 'Braces', href: '/services/braces' },
+
             { name: 'Invisalign', href: '/services/invisalign' }
           ]
         },
@@ -88,11 +86,10 @@ const Navigation = () => {
         {
           name: 'Anesthesia',
           items: [
-            { name: 'General Anesthesia for Oral and Maxillofacial Surgery Procedures only', href: '/services/general-anesthesia' },
-            { name: 'Intravenous Sedation for Oral and Maxillofacial Surgery Procedures only', href: '/services/intravenous-sedation' },
+
+
             { name: 'Nitrous Oxide Sedation', href: '/services/nitrous-oxide-sedation' },
-            { name: 'Local Anesthesia', href: '/services/local-anesthesia' },
-            { name: 'Oral Sedation', href: '/services/oral-sedation' }
+            { name: 'Local Anesthesia', href: '/services/local-anesthesia' }
           ]
         }
       ]
@@ -123,7 +120,7 @@ const Navigation = () => {
               {menuItems.map((item, index) => (
                 <div key={index} className="relative group">
                   {item.dropdown ? (
-                    <button 
+                    <button
                       className="px-3 py-2 rounded-md text-sm font-medium hover:bg-[#e0e0e0] transition-colors flex items-center"
                       onClick={() => toggleDropdown(item.name)}
                       onMouseEnter={() => toggleDropdown(item.name)}
@@ -132,7 +129,7 @@ const Navigation = () => {
                       <ChevronDown className={`ml-1 h-4 w-4 transition-transform ${openDropdown === item.name ? 'rotate-180' : ''}`} />
                     </button>
                   ) : (
-                    <Link 
+                    <Link
                       to={item.href}
                       className="px-3 py-2 rounded-md text-sm font-medium hover:bg-[#e0e0e0] transition-colors"
                     >
@@ -175,11 +172,11 @@ const Navigation = () => {
                           <ChevronLeft className="h-4 w-4 mr-1" />
                           Back to Services
                         </button>
-                        
+
                         <h3 className="text-lg font-semibold text-[#0a0035] mb-3 border-b pb-2">
                           {activeCategory}
                         </h3>
-                        
+
                         <div className="space-y-2">
                           {item.submenu
                             .find(cat => cat.name === activeCategory)
@@ -227,11 +224,11 @@ const Navigation = () => {
                         onClick={() => toggleDropdown(item.name)}
                       >
                         <span>{item.name}</span>
-                        <ChevronDown 
-                          className={`h-4 w-4 transition-transform ${openDropdown === item.name ? 'rotate-180' : ''}`} 
+                        <ChevronDown
+                          className={`h-4 w-4 transition-transform ${openDropdown === item.name ? 'rotate-180' : ''}`}
                         />
                       </button>
-                      
+
                       {openDropdown === item.name && (
                         <div className="ml-4 mt-1 space-y-1 bg-white rounded-md p-2 shadow-inner">
                           {!activeCategory ? (
@@ -256,11 +253,11 @@ const Navigation = () => {
                                 <ChevronLeft className="h-4 w-4 mr-1" />
                                 Back to Services
                               </button>
-                              
+
                               <h3 className="text-lg font-semibold text-[#0a0035] mb-3 px-3 border-b pb-2">
                                 {activeCategory}
                               </h3>
-                              
+
                               <div className="space-y-1">
                                 {item.submenu
                                   .find(cat => cat.name === activeCategory)

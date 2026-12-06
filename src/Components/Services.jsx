@@ -120,7 +120,7 @@ const Services = () => {
       id: 3,
       title: "Orthodontics",
       description:
-        "Achieve a perfectly aligned smile with our customized traditional braces, clear Invisalign aligners, or Myobrace.",
+        "Explore orthodontic care with clear Invisalign aligners. Contact our team to discuss your smile.",
       icon: (
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -216,7 +216,7 @@ const Services = () => {
       id: 6,
       title: "Sedation Options",
       description:
-        "Experience pain-free, anxiety-free dentistry with our full range of safe, professional anesthesia services.",
+        "Learn about nitrous oxide sedation and local anesthesia. Contact our team to discuss your options.",
       icon: (
         <svg
           xmlns="http://www.w3.org/2000/svg"

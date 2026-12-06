@@ -77,3 +77,36 @@ Exam-page refinements: breadcrumb now reads Dental Exam & Cleaning; hero icon re
 - Validated all 34 routes against App routes, unique titles, single descriptions/canonicals, sitemap coverage, JSON-LD parseability and crawler-file content. Scoped lint and production build pass. Root-canals metadata verified after browser navigation.
 - React still renders page bodies in the browser. The generated route HTML contains search metadata, not prerendered service content.
 - A Lighthouse score does not guarantee search position, indexing or traffic. Search Console verification, sitemap submission and clinic-managed Google Business Profile work remain outside this local code change.
+
+## Full-background homepage hero — December 5, 2026
+
+- Replaced the split image/card hero with full-width rotating background images behind the existing headline, description and appointment link. Scoped hero styling leaves service pages unchanged.
+- Retained all five images and responsive sources. A dark overlay provides text contrast without restoring the removed white fade.
+- Added previous/next and pause/resume controls alongside slide dots. Existing touch gestures, keyboard arrows, reduced-motion preference, hover/focus pause and page-visibility pause remain supported.
+- Desktop 1440px and phone 390px visually checked. At 320px, no page overflow and controls follow the copy without overlap. All five images load.
+- Next-image selection, pause/resume state and automatic advancement after leaving the controls verified in-browser. Production build, scoped hero lint and whitespace checks pass.
+
+Hero review refinement: ordered slides as Dr. Bassi, clinic entrance, blue protective-uniform treatment, and the user-supplied December 5 WhatsApp treatment photo. Removed other carousel images and arrow/pause controls. Dots are centred at desktop and 390px widths. Automatic rotation continues during hover/focus, with reduced-motion and page-visibility preferences retained. All four sources load, no mobile page overflow, and automatic advancement was observed. Build and scoped hero lint pass.
+
+Slide-specific copy refinement: Dr. Bassi’s slide uses the supplied Welcome To / Highland Hills Dental Centre message and one-stop-shop description. The clinic slide shows New Patients Accepted, Direct Billing, CDCP and Flexible Appointments. Treatment slides retain Caring for your smile / Caring for you. Desktop messages and 320px single-H1/no-overflow/controls spacing verified. Build and scoped lint pass.
+
+New-patient icon refinement: removed the fourth carousel slide. Reused the insurance, CDCP and scheduling PNG icons already used in PatientHighlights as three linked feature cards. Checked 1440px and 320px layouts, three remaining slides, message-form destinations, no mobile overflow and 32px separation from the centred dots. Build and scoped hero lint pass.
+
+Hero rating badge: reused the existing GoogleRating component beneath the appointment CTA on every hero slide. Direct Reviews-tab URL preserved. Checked desktop and 320px badge fit, no page overflow, and separation from the slide indicators. Build and scoped hero lint pass.
+
+Team quote and portrait: homepage TeamSection now displays the user-supplied KW community quote without a photo and retains the full-team link. The full team page uses the supplied black-scrub portrait with responsive variants; biography, credentials and 16 staff cards remain intact. Checked desktop and 320px: new portrait loads, homepage has no team image, exact quote is present, and neither page overflows. Build and TeamSection lint pass.
+
+Creative team refinement: replaced the centred quote card with a two-column community feature, large 25+ years panel, decorative brand-colour rings and integrated full-team action. The user’s exact quote remains. Desktop visual check and 320px stacked layout/no-overflow check pass; no team photo is introduced.
+
+Copper anniversary refinement: removed decorative circles, used the user-selected Flaticon 25-year icon with a copper CSS mask, joined the two supporting sentences into one paragraph, and removed the full-team button arrow. Desktop visually checked; at 320px there is no page overflow, two quote paragraphs remain (lead plus joined support), and the circle pseudo-element is absent. Build and TeamSection lint pass.
+
+Team text refinement: restored the large text-only 25+ treatment, removed the anniversary icon/credit from the section, and highlighted 25 years in the quote using the readable brand teal. Desktop visually checked; build and TeamSection lint pass.
+
+## Service removals — December 5, 2026
+
+- Removed the six services marked in the user’s screenshots: Management of Oral Pathology, Surgical Exposure of Teeth, Braces, General Anesthesia, Intravenous Sedation and Oral Sedation. Deleted their detail components and removed their imports/routes, active and legacy menu entries, SEO metadata and sitemap entries.
+- Removed braces from booking choices and orthodontic promotional copy; updated wisdom-tooth procedure copy to remove the general-anesthesia offering. Other services retain their educational comparisons.
+- The 21 remaining active menu icons match their prior source strings exactly. The sitemap now includes 28 current pages.
+- Added a noindex 404 build output and React fallback so removed URLs no longer expose a service page.
+- Desktop Oral Surgery/Orthodontics/Anesthesia menus verified; mobile Anesthesia menu shows only Nitrous Oxide Sedation and Local Anesthesia. Removed Braces URL shows Page not found.
+- Production build, scoped changed-file lint, sitemap/route/source assertions and whitespace checks pass. Changes remain local.

@@ -38,7 +38,7 @@ const BlackTriangleDiastemaClosure = () => {
     },
     {
       title: "Orthodontic Treatment",
-      desc: "For larger gaps or more complex cases, orthodontic treatment such as braces or clear aligners can gradually move teeth into proper alignment, closing diastemas and minimizing gaps.",
+      desc: "For larger gaps or more complex cases, orthodontic treatment such as clear aligners can gradually move teeth into proper alignment, closing diastemas and minimizing gaps.",
       icon: <Activity className="w-6 h-6" />
     }
   ];

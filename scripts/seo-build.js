@@ -32,6 +32,7 @@ export default function seoBuild() {
       for (const path of Object.keys(seoPages).filter((path) => path !== '/')) {
         this.emitFile({ type: 'asset', fileName: `${path.slice(1)}/index.html`, source: pageHtml(template, path) });
       }
+      this.emitFile({ type: 'asset', fileName: '404.html', source: pageHtml(template, '/404') });
       const urls = Object.keys(seoPages).map((path) => `  <url><loc>${escapeHtml(siteOrigin + path)}</loc></url>`).join('\n');
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n` });
     },
