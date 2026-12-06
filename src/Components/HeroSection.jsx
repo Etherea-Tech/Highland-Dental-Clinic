@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
 const slides = [
+  { src: "/images/hero/dental-treatment-no-fade.jpg", alt: "A dental professional wearing protective equipment treating a patient", label: "Dental treatment", position: "70% center" },
   { src: "/images/clinic/clinic.jpeg", alt: "Highland Hills Dental Centre clinic entrance", label: "Our clinic", fit: "contain" },
   { src: "/images/hero/dental-xray.jpg", alt: "Dental instruments held over a panoramic dental X-ray", label: "Dental X-ray" },
   { src: "/images/hero/dental-instruments.jpg", alt: "A dental professional holding examination instruments", label: "Dental instruments" },
@@ -79,7 +80,7 @@ export default function HeroSection() {
           >
             {slides.map((slide, index) => (
               <div key={slide.src} className={`clinic-carousel-slide${index === currentSlide ? " is-active" : ""}`} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${slides.length}: ${slide.label}`} aria-hidden={index !== currentSlide}>
-                <img src={slide.src} srcSet={`${slide.src.replace(/\.(?:jpe?g)$/, "").replace(/\/images\/(?:clinic|hero)\//, "/images/responsive/")}-720.jpg 720w, ${slide.src.replace(/\.(?:jpe?g)$/, "").replace(/\/images\/(?:clinic|hero)\//, "/images/responsive/")}-1440.jpg 1440w`} sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 899px) calc(100vw - 64px), (max-width: 1279px) calc((100vw - 114px) / 2), 583px" alt={slide.alt} style={{ objectFit: slide.fit || "cover" }} width="1260" height="750" fetchPriority={index === 0 ? "high" : "low"} decoding="async" />
+                <img src={slide.src} srcSet={`${slide.src.replace(/\.(?:jpe?g)$/, "").replace(/\/images\/(?:clinic|hero)\//, "/images/responsive/")}-720.jpg 720w, ${slide.src.replace(/\.(?:jpe?g)$/, "").replace(/\/images\/(?:clinic|hero)\//, "/images/responsive/")}-1440.jpg 1440w`} sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 899px) calc(100vw - 64px), (max-width: 1279px) calc((100vw - 114px) / 2), 583px" alt={slide.alt} style={{ objectFit: slide.fit || "cover", objectPosition: slide.position || "center" }} width="1260" height="750" fetchPriority={index === 0 ? "high" : "low"} decoding="async" />
               </div>
             ))}
           </div>
