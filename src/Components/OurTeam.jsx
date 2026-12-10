@@ -38,23 +38,24 @@ const OurTeam = () => {
   ];
 
   const staff = [
-    { id: "dr-sandeep-anand", name: "Dr. Sandeep Anand", role: "Dentist" },
-    { id: "dr-jolanta-kolkiewicz", name: "Dr. Jolanta Kolkiewicz", role: "Dentist" },
-    { id: "dr-mithun-ravindranath", name: "Dr. Mithun Ravindranath", role: "Dentist" },
+    { id: "dr-sandeep-anand", name: "Dr. Anand", role: "Dentist" },
+    { id: "dr-jolanta-kolkiewicz", name: "Dr. Jolanta K", role: "Dentist" },
+    { id: "dr-mithun-ravindranath", name: "Dr. Mithun", role: "Dentist" },
     { id: "dr-sahil-khanna", name: "Dr. Sahil Khanna", role: "Dentist" },
-    { id: "dr-sudha-subbanna", name: "Dr. Sudha Subbanna", role: "Dentist" },
+    { id: "dr-sudha-subbanna", name: "Dr. Sudha", role: "Dentist" },
     { id: "navjot-bassi", name: "Navjot (Navi) Bassi", role: "Operation Lead" },
     { id: "vesna-b", name: "Vesna Baleta", role: "Hygienist" },
     { id: "kimberley-r", name: "Kimberley Young", role: "Hygienist" },
-    { id: "sara-pantea", name: "Sara Pantea", role: "Hygienist" },
-    { id: "shea-marie-hodgkinson", name: "Shea-Marie Hodgkinson", role: "Dental Assistant" },
-    { id: "maqsooda-gulbahari", name: "Maqsooda Gulbahari", role: "Dental Assistant" },
+    { id: "sara-pantea", name: "Sarah Pantea", role: "Hygienist" },
+    { id: "shea-marie-hodgkinson", name: "Shea- Marie", role: "Dental Assistant" },
+    { id: "maqsooda-gulbahari", name: "Masooda Gulbahari", role: "Dental Assistant" },
     { id: "shraddha-lathiya", name: "Shraddha Lathiya", role: "Dental Assistant" },
     { id: "rajita-dhiman", name: "Rajita Dhiman", role: "Dental Assistant" },
-    { id: "aene", name: "Aene", role: "Front Desk" },
-    { id: "nabba", name: "Nabba", role: "Front Desk" },
-    { id: "charan", name: "Charan", role: "Front Desk" },
-    { id: "devyanshi", name: "Devyanshi", role: "Front Desk" },
+    { id: "alice-darla", name: "Alice Darla", role: "Dental Assistant" },
+    { id: "aene", name: "Aenewene Cham", role: "Front Desk" },
+    { id: "nabba", name: "Nabba Al-Jasim", role: "Front Desk" },
+    { id: "charan", name: "Sharan Gill", role: "Front Desk" },
+    { id: "devyanshi", name: "Devanshi Vyas", role: "Front Desk" },
   ];
 
   return (
