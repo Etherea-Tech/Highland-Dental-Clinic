@@ -218,9 +218,13 @@ html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 .clinic-review-author > div > span { display: flex; align-items: center; gap: 5px; font-size: 11px; margin-top: 4px; }
 .clinic-services-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
 .clinic-service-card { display: flex; flex-direction: column; padding: 28px; background: white; border: 1px solid var(--clinic-border); border-radius: 17px; box-shadow: var(--clinic-shadow); transition: transform .25s,box-shadow .25s; scroll-margin-top: 110px; }
-.clinic-service-card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px -10px rgb(74 89 122 / 20%); }
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .clinic-service-card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px -10px rgb(74 89 122 / 20%); }
+}
 .clinic-service-icon { display: inline-flex; align-items: center; justify-content: center; align-self: start; border-radius: 13px; padding: 12px; margin-bottom: 22px; background: var(--clinic-pale); transition: background .2s; }
-.clinic-service-card:hover .clinic-service-icon { background: var(--clinic-teal); }
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .clinic-service-card:hover .clinic-service-icon { background: var(--clinic-teal); }
+}
 .clinic-service-card h3 { color: var(--clinic-slate); font-size: 20px; font-weight: 750; margin-bottom: 11px; }
 .clinic-service-card p { font-size: 14px; line-height: 1.8; margin-bottom: 25px; flex: 1; }
 .clinic-text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--clinic-teal); font-size: 13px; font-weight: 700; min-height: 35px; align-self: start; }
@@ -475,7 +479,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 .clinic-general-photo { overflow: hidden; border: 1px solid var(--clinic-border); border-radius: 25px; box-shadow: var(--clinic-shadow); aspect-ratio: 4 / 3; background: var(--clinic-pale); }
 .clinic-general-photo img { width: 100%; height: 100%; object-fit: cover; }
 .clinic-general .clinic-service-icon svg { color: var(--clinic-teal); }
-.clinic-general .clinic-service-card:hover .clinic-service-icon svg { color: white; }
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .clinic-general .clinic-service-card:hover .clinic-service-icon svg { color: white; }
+}
 .clinic-general-more { gap: 8px; min-height: 44px; text-decoration: none; }
 .clinic-general-more:hover { text-decoration: none; }
 .clinic-general-more svg { flex-shrink: 0; transition: transform .2s; }
@@ -803,3 +809,20 @@ html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 .clinic-not-found-link { color: #34768a; font-weight: 650; text-decoration: underline; text-underline-offset: 5px; }
 @media (max-width: 899px) { .clinic-team-story { grid-template-columns: 1fr; } .clinic-team-heritage { gap: 20px; } }
 @media (max-width: 699px) { .clinic-not-found-layout { grid-template-columns: 1fr; gap: 32px; } .clinic-not-found-art { max-width: 230px; justify-self: center; } }
+
+/* Keep service cards steady on touch devices and compact layouts. */
+@media (max-width: 899px), (hover: none), (pointer: coarse) {
+  .clinic-service-card { transition: none; }
+  .clinic-service-card:hover { transform: none; }
+  .clinic-service-card .clinic-service-icon, .clinic-service-card:hover .clinic-service-icon { background: var(--clinic-pale); }
+  .clinic-service-card .clinic-service-icon svg, .clinic-service-card:hover .clinic-service-icon svg { color: var(--clinic-teal); }
+  .clinic-service-card .clinic-text-link:hover { text-decoration: none; }
+  .clinic-service-card .clinic-text-link:active { color: #26364a; background: #e5f0f3; border-radius: 6px; }
+}
+.clinic-service-category .clinic-service-card { gap: 8px; }
+.clinic-service-category .clinic-service-card .clinic-text-link { margin-top: auto; }
+
+/* User supplied restoration artwork, displayed in the clinic palette. */
+.clinic-restoration-icon { display: block; width: 32px; height: 32px; flex-shrink: 0; background: #4c9cb5; mask: var(--restoration-icon) center / contain no-repeat; }
+.clinic-restoration-services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 599px) { .clinic-restoration-services-grid { grid-template-columns: 1fr; } }

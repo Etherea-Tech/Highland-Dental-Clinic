@@ -187,7 +187,7 @@ const DentalExamCleaning = () => {
             <div className="clinic-hero-copy">
               <p className="clinic-eyebrow">Preventive care</p>
               <h1 id="exam-title">Dental Examination <span>&amp; Cleaning</span></h1>
-              <p className="clinic-hero-description">Welcome to Highland Hills Dental Centre! We are committed to providing comprehensive dental care to ensure your oral health and beautiful smile. Regular exams and cleanings are the heart of our preventive approach.</p>
+              <p className="clinic-hero-description">Regular checkups help identify cavities and gum concerns early. At Highland Hills Dental Centre, we focus on thorough examinations, professional cleaning, and practical advice to support your oral health.</p>
               <div className="clinic-emergency-hero-actions">
                 <a href={clinic.phoneHref} className="clinic-button clinic-button-large"><Phone size={18} aria-hidden="true" />Call {clinic.phone}</a>
                 <Link to="/#send-message" className="clinic-general-phone">Request an Appointment <ArrowRight size={18} aria-hidden="true" /></Link>

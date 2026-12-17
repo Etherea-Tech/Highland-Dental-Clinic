@@ -25,3 +25,9 @@ User-selected source: https://www.flaticon.com/free-icon/anniversary_6811226 . O
 ## 404 missing tooth icon
 
 User-selected source: https://www.flaticon.com/free-icon/missing_3482747 . Original PNG: `public/images/icons/missing-3482747.png`, downloaded from Flaticon’s CDN. Displayed using a slate CSS mask. The user requested no visible Flaticon credits. The source page returned 403, so the individual creator’s name and exact attribution requirements could not be verified before publication.
+
+## Tooth coloured restorations page
+
+Hero photo supplied by the user: `pexels-karola-g-6627571.jpg`. Responsive JPEGs in `public/images/responsive/tooth-coloured-restorations-{720,1440}.jpg` are resized copies; the photograph was not regenerated.
+
+The smile icon is the user-selected https://www.flaticon.com/free-icon/smile_5997496, saved as `public/images/icons/smile-5997496.png`. The other restoration icons reproduce the user-supplied SVG artwork; the Evaluation icon reuses the existing Evaluate Dental Work artwork. Veneers reuses the matching existing menu artwork. Icons are displayed using teal CSS masks. No visible credit appears on the page, as requested.

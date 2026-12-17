@@ -114,7 +114,7 @@ const Services = () => {
           </g>
         </svg>
       ),
-      link: "/services#cosmetic",
+      link: "/cosmetic-dentistry",
     },
     {
       id: 3,
@@ -140,7 +140,7 @@ const Services = () => {
           </g>
         </svg>
       ),
-      link: "/services#orthodontics",
+      link: "/orthodontics",
     },
     {
       id: 4,
@@ -167,7 +167,7 @@ const Services = () => {
           </g>
         </svg>
       ),
-      link: "/services#surgery",
+      link: "/oral-surgery",
     },
     {
       id: 5,
@@ -210,7 +210,7 @@ const Services = () => {
           </g>
         </svg>
       ),
-      link: "/services#airway",
+      link: "/airway-dentistry",
     },
     {
       id: 6,
@@ -238,7 +238,7 @@ const Services = () => {
           </g>
         </svg>
       ),
-      link: "/services#anesthesia",
+      link: "/sedation-options",
     },
   ];
 

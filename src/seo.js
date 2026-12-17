@@ -1,8 +1,10 @@
+import { serviceCategoryPages } from "./data/serviceCategoryPages.js";
 import { clinic } from "./clinicDetails.js";
 
 // Update this when the clinic moves to its permanent domain.
 export const siteOrigin = "https://highland-dental-clinic.netlify.app";
 const pageNames = {
+  ...Object.fromEntries(serviceCategoryPages.map(({ slug, title }) => [`/${slug}`, title])),
   "/": "Dentist",
   "/general-dentistry": "General Dentistry",
   "/services": "Dental Services",

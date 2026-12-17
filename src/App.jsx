@@ -1,3 +1,5 @@
+import ServiceCategory from "./Components/ServiceCategory";
+import { serviceCategoryPages } from "./data/serviceCategoryPages";
 import NotFound from "./Components/NotFound";
 import PageMetadata from "./Components/PageMetadata";
 import { useEffect } from "react";
@@ -90,6 +92,7 @@ function App() {
 
           {/* Individual General Services Page */}
           <Route path="/general-dentistry" element={<GeneralServices />} />
+          {serviceCategoryPages.map((category) => <Route key={category.slug} path={`/${category.slug}`} element={<ServiceCategory category={category} />} />)}
 
           {/* You can add more individual service pages */}
           <Route path="/services" element={<Services />} />
