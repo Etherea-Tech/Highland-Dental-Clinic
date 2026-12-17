@@ -1,36 +1,38 @@
-import { ServiceHero, ServiceBooking } from "../ServicePageParts";
 import { useRef } from "react";
 import { motion as Motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { Activity, AlertCircle, ShieldAlert, Heart, Droplet, Layers, ShieldCheck, Zap, Search, Target } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Phone } from "lucide-react";
+import { clinic } from "../../../clinicDetails";
+
+function RootCanalIcon({ name }) {
+  return <span className="clinic-root-canal-icon" style={{ "--root-canal-icon": `url('/images/icons/root-canals/${name}.svg')` }} aria-hidden="true" />;
+}
 
 const RootCanals = () => {
   const reduceMotion = useReducedMotion();
   const timelineRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ["start center", "end center"]
-  });
+  const { scrollYProgress } = useScroll({ target: timelineRef, offset: ["start center", "end center"] });
   const lineHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
   const warningSigns = [
     {
       title: "Severe Tooth Pain",
       desc: "Intense, persistent pain, especially when biting or applying pressure, can be indicative of an infected pulp.",
-      icon: <Activity className="w-6 h-6" />
+      icon: <RootCanalIcon name="tooth-pain" />
     },
     {
       title: "Sensitivity",
       desc: "Sensitivity to hot or cold temperatures that lingers after the source of the temperature change is removed might be a sign of pulp inflammation.",
-      icon: <AlertCircle className="w-6 h-6" />
+      icon: <RootCanalIcon name="sensitivity" />
     },
     {
       title: "Swollen Gums",
       desc: "Swelling and tenderness around a specific tooth might suggest an infection at the tooth's root.",
-      icon: <ShieldAlert className="w-6 h-6" />
+      icon: <RootCanalIcon name="swollen-gums" />
     },
     {
       title: "Darkening or Discoloration",
       desc: "Discoloration of a tooth might indicate internal damage or infection.",
-      icon: <Zap className="w-6 h-6" />
+      icon: <RootCanalIcon name="discoloration" />
     }
   ];
 
@@ -38,103 +40,100 @@ const RootCanals = () => {
     {
       title: "Assessment",
       desc: "We begin with a thorough examination and potentially take X-rays to assess the extent of the damage.",
-      icon: <Search className="w-6 h-6" />
+      icon: <RootCanalIcon name="assessment" />
     },
     {
       title: "Local Anesthesia",
       desc: "To ensure your comfort, the area around the affected tooth is numbed with a local anesthetic.",
-      icon: <Heart className="w-6 h-6" />
+      icon: <RootCanalIcon name="local-anesthesia" />
     },
     {
       title: "Accessing the Pulp",
       desc: "An access opening is created in the tooth to reach the infected pulp.",
-      icon: <Target className="w-6 h-6" />
+      icon: <RootCanalIcon name="accessing-pulp" />
     },
     {
       title: "Cleaning and Shaping",
       desc: "The infected pulp is carefully removed, and the inner chamber of the tooth is cleaned, disinfected, and shaped.",
-      icon: <Droplet className="w-6 h-6" />
+      icon: <RootCanalIcon name="cleaning-shaping" />
     },
     {
       title: "Filling and Sealing",
       desc: "Once the chamber is clean and shaped, it's filled with a biocompatible material called gutta-percha, and the access opening is sealed.",
-      icon: <Layers className="w-6 h-6" />
+      icon: <RootCanalIcon name="filling-sealing" />
     },
     {
       title: "Restoration",
       desc: "In most cases, a tooth that undergoes a root canal will require a crown or other restoration to protect and strengthen it, as the tooth structure may have been weakened.",
-      icon: <ShieldCheck className="w-6 h-6" />
+      icon: <RootCanalIcon name="restoration" />
     }
   ];
 
   return (
-    <div className="clinic-general clinic-exam-page clinic-service-detail">
-      <ServiceHero
-        title={<>Root Canals <span>(Endodontics)</span></>}
-        breadcrumb="Root Canals (Endodontics)"
-        category="General Dentistry"
-        categoryHref="/general-dentistry"
-        description={<>At Highland Hills Dental Centre, we understand that root canal treatment might sound intimidating, but rest assured, our skilled team is here to provide you with a comfortable and effective experience.</>}
-        image="/images/responsive/dental-xray-1440.jpg"
-        imageAlt="Dental X-ray and examination instruments"
-        icon={<Activity className="w-8 h-8" />}
-      />
-      <div className="clinic-container clinic-service-content">
-        {/* Understanding Root Canals */}
-        <Motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="clinic-service-intro"
-        >
-          <h2 className="text-2xl font-bold text-myblack dark:text-lightbg mb-4 transition-colors">Understanding Root Canal Treatment</h2>
-          <p className="text-mydark dark:text-lightbg/70 font-light text-lg leading-relaxed transition-colors">
-            A root canal, also known as endodontic therapy, is a dental procedure designed to save a severely damaged or infected tooth. This treatment becomes necessary when the pulp, the innermost part of a tooth containing nerves and blood vessels, becomes inflamed or infected due to deep decay, cracks, or trauma.
-          </p>
-        </Motion.div>
-
-        {/* Section 1: Signs */}
-        <Motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="clinic-service-section"
-        >
-          <div className="clinic-service-section-heading">
-            <h2 className="text-3xl font-bold text-myblack dark:text-lightbg mb-4 transition-colors">Signs You Might Need a Root Canal</h2>
-            <p className="text-mydark dark:text-lightbg/70 max-w-2xl font-light text-lg transition-colors">
-              If you experience any of the following symptoms, it's essential to consult our dental professionals for an evaluation.
-            </p>
-          </div>
-          
-          <div className="clinic-services-grid clinic-service-detail-grid">
-            {warningSigns.map((item, idx) => (
-              <div key={idx} className="clinic-service-card clinic-exam-benefit group">
-                <div className="clinic-service-icon">
-                  {item.icon}
-                </div>
-                <h3 className="text-xl font-bold text-myblack dark:text-lightbg mb-3">{item.title}</h3>
-                <p className="text-mydark dark:text-lightbg/60 leading-relaxed font-light">{item.desc}</p>
+    <div className="clinic-general clinic-exam-page clinic-root-canal-page">
+      <section className="clinic-hero clinic-general-hero" aria-labelledby="root-canal-title">
+        <div className="clinic-container">
+          <nav className="clinic-breadcrumbs" aria-label="Breadcrumb">
+            <Link to="/">Home</Link><span aria-hidden="true">/</span><Link to="/general-dentistry">General Dentistry</Link><span aria-hidden="true">/</span><span aria-current="page">Root Canals</span>
+          </nav>
+          <div className="clinic-hero-grid">
+            <div className="clinic-hero-copy">
+              <p className="clinic-eyebrow">Care for your natural teeth</p>
+              <h1 id="root-canal-title">Root Canal <span>Treatment</span></h1>
+              <p className="clinic-hero-description">Root canal treatment focuses on caring for a tooth that is damaged or infected within. At Highland Hills Dental Centre, our team explains your treatment options and guides you through each stage of your care.</p>
+              <div className="clinic-emergency-hero-actions">
+                <a href={clinic.phoneHref} className="clinic-button clinic-button-large"><Phone size={18} aria-hidden="true" />Call {clinic.phone}</a>
+                <Link to="/#send-message" className="clinic-general-phone">Request an Appointment <ArrowRight size={18} aria-hidden="true" /></Link>
               </div>
+            </div>
+            <div className="clinic-general-photo">
+              <img src="/images/responsive/root-canal-model-1440.jpg" srcSet="/images/responsive/root-canal-model-720.jpg 720w, /images/responsive/root-canal-model-1440.jpg 1440w" sizes="(max-width: 599px) calc(100vw - 40px), (max-width: 899px) calc(100vw - 64px), 583px" alt="An anatomical dental model showing teeth, roots, and a dental implant" width="1440" height="960" fetchPriority="high" />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="clinic-section clinic-section-tint" aria-labelledby="root-understanding-title">
+        <div className="clinic-container">
+          <div className="clinic-root-explainer">
+            <div className="clinic-root-explainer-copy">
+              <p className="clinic-eyebrow">A closer look</p>
+              <h2 id="root-understanding-title">Understanding <span>Root Canal Treatment</span></h2>
+              <p>A root canal, also known as endodontic therapy, is a dental procedure designed to save a severely damaged or infected tooth.</p>
+              <dl className="clinic-root-insights">
+                <div><dt><span aria-hidden="true">01</span>Inside the tooth</dt><dd>The pulp is the innermost part of a tooth and contains nerves and blood vessels.</dd></div>
+                <div><dt><span aria-hidden="true">02</span>When it needs care</dt><dd>Treatment becomes necessary when the pulp becomes inflamed or infected due to deep decay, cracks, or trauma.</dd></div>
+                <div><dt><span aria-hidden="true">03</span>The aim of treatment</dt><dd>Root canal treatment addresses the affected pulp with the aim of saving the natural tooth.</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="clinic-section" aria-labelledby="root-warning-title">
+        <div className="clinic-container">
+          <div className="clinic-section-heading">
+            <p className="clinic-eyebrow">Know the signs</p>
+            <h2 id="root-warning-title">Signs You Might Need <span>a Root Canal</span></h2>
+            <p>If you notice these symptoms, contact our team for an assessment.</p>
+          </div>
+          <div className="clinic-services-grid clinic-root-warning-grid">
+            {warningSigns.map((item) => (
+              <article className="clinic-service-card clinic-exam-benefit" key={item.title}>
+                <span className="clinic-service-icon" aria-hidden="true">{item.icon}</span>
+                <h3>{item.title}</h3><p>{item.desc}</p>
+              </article>
             ))}
           </div>
-        </Motion.div>
-
-        {/* Section 2: Process */}
-        <Motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="clinic-service-section"
-        >
-          <div className="clinic-service-section-heading">
-            <h2 className="text-3xl font-bold text-myblack dark:text-lightbg mb-4 transition-colors">The Root Canal Procedure</h2>
-            <p className="text-mydark dark:text-lightbg/70 max-w-2xl font-light text-lg transition-colors">
-              Our experienced team is well-versed in performing root canal procedures with precision and care. Here's an overview of what you can expect.
-            </p>
+        </div>
+      </section>
+      <section className="clinic-section clinic-section-tint" aria-labelledby="root-process-title">
+        <div className="clinic-container">
+          <div className="clinic-section-heading">
+            <p className="clinic-eyebrow">Your visit, step by step</p>
+            <h2 id="root-process-title">The Root Canal <span>Procedure</span></h2>
+            <p>Our team explains each stage of treatment, from the initial assessment to restoring the tooth.</p>
           </div>
-          
-          <div ref={timelineRef} className="clinic-cleaning-timeline relative max-w-5xl mx-auto mt-16 pb-10">
+          <div className="clinic-cleaning-timeline">
+          <div ref={timelineRef} className="relative max-w-5xl mx-auto mt-16 pb-10">
             {/* Center Line Track */}
             <div className="hidden md:block absolute left-1/2 top-4 bottom-4 w-1 bg-lightblue/10 dark:bg-white/5 -translate-x-1/2 rounded-full z-0"></div>
             {/* Center Line Fill (Animated) */}
@@ -147,10 +146,10 @@ const RootCanals = () => {
               {procedureSteps.map((item, idx) => (
                 <Motion.div
                   key={idx} 
-                  initial={reduceMotion ? false : { opacity: 0, y: 50 }}
+                  initial={reduceMotion ? false : { opacity: 0, y: 32 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-100px" }}
-                  transition={{ duration: 0.6 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.6 }}
                   className={`flex flex-col md:flex-row items-center gap-8 md:gap-0 ${idx % 2 === 0 ? '' : 'md:flex-row-reverse'} group`}
                 >
                   {/* Content Card Side */}
@@ -164,7 +163,7 @@ const RootCanals = () => {
                       <div className="w-14 h-14 rounded-2xl bg-lightblue/10 text-lightblue flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-6 transition-transform relative z-10">
                         {item.icon}
                       </div>
-                      <h3 className="text-2xl font-bold text-myblack dark:text-lightbg mb-3 relative z-10">{item.title}</h3>
+                      <h3 className="text-2xl font-bold text-myblack dark:text-lightbg mb-3 relative z-10 ">{item.title}</h3>
                       <p className="text-mydark dark:text-lightbg/70 leading-relaxed font-light relative z-10 text-lg">{item.desc}</p>
                     </div>
                   </div>
@@ -180,14 +179,25 @@ const RootCanals = () => {
               ))}
             </div>
           </div>
-        </Motion.div>
-
-        <ServiceBooking title={<>Exceptional Care for Lasting Smiles</>}>
-          <p>Following a successful root canal, you can expect relief from the pain and discomfort you experienced before the treatment. Most patients can return to their normal activities shortly after the procedure.</p>
-          <p>If you're experiencing dental pain or suspect you might need a root canal, don't delay seeking professional help. Contact us today to schedule an appointment.</p>
-        </ServiceBooking>
-
-      </div>
+          </div>
+        </div>
+      </section>
+      <section className="clinic-section clinic-exam-booking" aria-labelledby="root-booking-title">
+        <div className="clinic-container">
+          <div className="clinic-general-booking">
+            <div>
+              <p className="clinic-eyebrow">Care for your smile</p>
+              <h2 id="root-booking-title">Exceptional Care for <span>Lasting Smiles</span></h2>
+              <p>Following a successful root canal, you can expect relief from the pain and discomfort you experienced before the treatment. Most patients can return to their normal activities shortly after the procedure.</p>
+              <p>If you're experiencing dental pain or suspect you might need a root canal, don't delay seeking professional help. Contact us today to schedule an appointment.</p>
+            </div>
+            <div className="clinic-general-booking-actions">
+              <Link to="/#send-message" className="clinic-button clinic-button-large">Request an Appointment <ArrowRight size={18} aria-hidden="true" /></Link>
+              <a href={clinic.phoneHref} className="clinic-general-phone"><Phone size={17} aria-hidden="true" />Call {clinic.phone}</a>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };

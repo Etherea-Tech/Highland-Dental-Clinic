@@ -31,3 +31,9 @@ User-selected source: https://www.flaticon.com/free-icon/missing_3482747 . Origi
 Hero photo supplied by the user: `pexels-karola-g-6627571.jpg`. Responsive JPEGs in `public/images/responsive/tooth-coloured-restorations-{720,1440}.jpg` are resized copies; the photograph was not regenerated.
 
 The smile icon is the user-selected https://www.flaticon.com/free-icon/smile_5997496, saved as `public/images/icons/smile-5997496.png`. The other restoration icons reproduce the user-supplied SVG artwork; the Evaluation icon reuses the existing Evaluate Dental Work artwork. Veneers reuses the matching existing menu artwork. Icons are displayed using teal CSS masks. No visible credit appears on the page, as requested.
+
+## Root canal page
+
+Hero photo supplied by the user: `pexels-cottonbro-6502343 (1).jpg`. Responsive JPEGs are stored as `public/images/responsive/root-canal-model-{720,1440}.jpg`. Only resizing and JPEG optimization were applied.
+
+Root canal SVG artwork was supplied inline and in two pasted files by the user. The tooth pain icon reuses the identical existing severe toothache artwork; the restoration icon reuses the matching existing menu artwork. The originals elsewhere in the project are unchanged. The icons in `public/images/icons/root-canals` are rendered using teal CSS masks, without visible credits.
