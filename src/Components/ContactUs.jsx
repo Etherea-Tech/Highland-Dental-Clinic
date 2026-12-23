@@ -58,7 +58,7 @@ export default function ContactUs() {
           </aside>
           <div id="send-message" className="clinic-form-card" role="region" aria-labelledby="message-form-title">
             <h3 id="message-form-title">Send us a Message</h3>
-            <p className="clinic-form-note">For appointments and general inquiries. Please do not include medical records or sensitive health information. Messages are processed by FormSubmit and forwarded to {clinic.formEmail}.</p>
+            <p className="clinic-form-note">For appointments and general inquiries. Please do not include medical records or sensitive health information. Messages are processed securely by our form service and sent to our team.</p>
             <form onSubmit={handleSubmit} aria-busy={submission === "sending"}>
               <div hidden aria-hidden="true"><label>Leave this field blank<input name="_honey" tabIndex={-1} autoComplete="off" /></label></div>
               <div className="clinic-form-grid">
@@ -73,7 +73,7 @@ export default function ContactUs() {
               <label htmlFor="message">How can we help you today?<textarea id="message" name="message" rows={4} placeholder="Let us know your preferred appointment times. Please avoid including sensitive health details." required /></label>
               <button type="submit" className="clinic-button clinic-button-large" disabled={submission === "sending"}>{submission === "sending" ? "Sending…" : "Send Message"} <ArrowRight size={18} aria-hidden="true" /></button>
               {submission === "success" && <p role="status" className="clinic-form-status">Your request has been received by the messaging service for forwarding to our clinic. An appointment is confirmed only after our team contacts you.</p>}
-              {submission === "error" && <p role="alert" className="clinic-form-status">We couldn’t confirm your message was received. Your details are still here so you can try again, or email <a href={`mailto:${clinic.formEmail}`}>{clinic.formEmail}</a> or call <a href={clinic.phoneHref}>{clinic.phone}</a>.</p>}
+              {submission === "error" && <p role="alert" className="clinic-form-status">We couldn’t confirm your message was received. Your details are still here so you can try again, or email <a href={`mailto:${clinic.email}`}>{clinic.email}</a> or call <a href={clinic.phoneHref}>{clinic.phone}</a>.</p>}
             </form>
           </div>
         </div>
