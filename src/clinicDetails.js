@@ -5,6 +5,7 @@ export const clinic = {
   phone: "(519) 578-9826",
   phoneHref: "tel:+15195789826",
   email: "highlandhillsdental@rogers.com",
+  formEmail: "diarvastaffing@gmail.com",
   address: "875 Highland Rd. West, Unit 43, Kitchener, ON N2N 2Y2",
   mapUrl: "https://maps.app.goo.gl/1vTDBFdjU3nXGdvj6",
   reviewsUrl: "https://www.google.com/maps/place/KW+Dentists+-+Highland+Hills+Dental+(Dentist+in+Kitchener)/@43.4292585,-80.5292554,17z/data=!3m1!5s0x882bf5c92ab270d5:0x73add619da5d496!4m8!3m7!1s0x882bf5c92cb12b3f:0xe42185bb53d78a8e!8m2!3d43.429732!4d-80.526867!9m1!1b1!16s%2Fg%2F1tdzrsjj",
