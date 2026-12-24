@@ -8,6 +8,7 @@ import ContactUs from "./Components/ContactUs";
 import EmergencyDental from "./Components/EmergencyDental";
 import Header from "./Components/Header";
 import HeroSection from "./Components/HeroSection";
+import HolidayWelcome from "./Components/HolidayWelcome";
 import LanguageBar from "./Components/LanguageBar";
 
 import Services from "./Components/Services";
@@ -80,6 +81,7 @@ function App() {
             path="/"
             element={
               <div className="clinic-home">
+                <HolidayWelcome />
                 <HeroSection />
                 <EmergencyDentalSmall />
                 <Services />
