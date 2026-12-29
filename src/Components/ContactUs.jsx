@@ -1,36 +1,28 @@
 import { useState } from "react";
-import { Phone, Mail, MapPin, Clock, ArrowRight } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, ArrowRight, LoaderCircle, CheckCircle2 } from "lucide-react";
 import { clinic } from "../clinicDetails";
 
 export default function ContactUs() {
   const [submission, setSubmission] = useState("idle");
+
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (submission === "sending") return;
     const form = event.currentTarget;
-    const fields = new FormData(form);
-    if (fields.get("_honey")) return;
+    if (import.meta.env.DEV) {
+      setSubmission("preview");
+      return;
+    }
+    const fields = new URLSearchParams(new FormData(form));
     setSubmission("sending");
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${clinic.formEmail}`, {
+      const response = await fetch("/", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: `${fields.get("firstName")} ${fields.get("lastName")}`,
-          email: fields.get("email"),
-          phone: fields.get("phone"),
-          reason: fields.get("inquiryType"),
-          message: fields.get("message"),
-          _subject: "Highland Hills Dental Centre — website inquiry",
-          _template: "table",
-          _honey: fields.get("_honey"),
-        }),
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: fields.toString(),
         signal: AbortSignal.timeout(20000),
       });
-      const result = await response.json();
-      if (!response.ok || (result.success !== true && result.success !== "true")) {
-        throw new Error("Submission was not accepted");
-      }
+      if (!response.ok) throw new Error("Submission was not accepted");
       setSubmission("success");
       form.reset();
     } catch {
@@ -59,8 +51,9 @@ export default function ContactUs() {
           <div id="send-message" className="clinic-form-card" role="region" aria-labelledby="message-form-title">
             <h3 id="message-form-title">Send us a Message</h3>
             <p className="clinic-form-note">For appointments and general inquiries. Please do not include medical records or sensitive health information. Messages are processed securely by our form service and sent to our team.</p>
-            <form onSubmit={handleSubmit} aria-busy={submission === "sending"}>
-              <div hidden aria-hidden="true"><label>Leave this field blank<input name="_honey" tabIndex={-1} autoComplete="off" /></label></div>
+            <form name="contact" method="POST" onSubmit={handleSubmit} aria-busy={submission === "sending"}>
+              <input type="hidden" name="form-name" value="contact" />
+              <div hidden aria-hidden="true"><label>Leave this field blank<input name="bot-field" tabIndex={-1} autoComplete="off" /></label></div>
               <div className="clinic-form-grid">
                 <label htmlFor="firstName">First name<input id="firstName" name="firstName" autoComplete="given-name" placeholder="John" required /></label>
                 <label htmlFor="lastName">Last name<input id="lastName" name="lastName" autoComplete="family-name" placeholder="Doe" required /></label>
@@ -68,12 +61,15 @@ export default function ContactUs() {
                 <label htmlFor="phone">Phone number<input id="phone" type="tel" name="phone" autoComplete="tel" placeholder="(519) 000-0000" required /></label>
               </div>
               <fieldset><legend>Reason for inquiry</legend><div className="clinic-inquiry-options">
-                {["General Checkup", "Dental Emergency", "Cosmetic / Invisalign", "Other Inquiry"].map((reason, index) => <label key={reason}><input type="radio" name="inquiryType" value={reason} defaultChecked={index === 0} /><span>{reason}</span></label>)}
+                {["General Checkup", "Dental Emergency", "Cosmetic / Invisalign", "Other Inquiry"].map((reason, index) => <label key={reason}><input type="radio" name="reason" value={reason} defaultChecked={index === 0} /><span>{reason}</span></label>)}
               </div></fieldset>
               <label htmlFor="message">How can we help you today?<textarea id="message" name="message" rows={4} placeholder="Let us know your preferred appointment times. Please avoid including sensitive health details." required /></label>
-              <button type="submit" className="clinic-button clinic-button-large" disabled={submission === "sending"}>{submission === "sending" ? "Sending…" : "Send Message"} <ArrowRight size={18} aria-hidden="true" /></button>
-              {submission === "success" && <p role="status" className="clinic-form-status">Your request has been received by the messaging service for forwarding to our clinic. An appointment is confirmed only after our team contacts you.</p>}
-              {submission === "error" && <p role="alert" className="clinic-form-status">We couldn’t confirm your message was received. Your details are still here so you can try again, or email <a href={`mailto:${clinic.email}`}>{clinic.email}</a> or call <a href={clinic.phoneHref}>{clinic.phone}</a>.</p>}
+              <button type={submission === "success" ? "button" : "submit"} className="clinic-button clinic-button-large clinic-submit-button" disabled={submission === "sending"} onClick={submission === "success" ? (event) => { setSubmission("idle"); event.currentTarget.form?.querySelector('[name="firstName"]')?.focus(); } : undefined}>
+                {submission === "sending" ? <><LoaderCircle className="clinic-submit-spinner" size={19} aria-hidden="true" /> Sending…</> : submission === "success" ? <>Send another message <ArrowRight size={18} aria-hidden="true" /></> : <>Send Message <ArrowRight size={18} aria-hidden="true" /></>}
+              </button>
+              {submission === "success" && <p role="status" className="clinic-form-status clinic-form-success"><CheckCircle2 size={22} aria-hidden="true" /><span><strong>Message submitted.</strong> Thank you for contacting us. Our team will follow up about your request.</span></p>}
+              {submission === "preview" && <p role="status" className="clinic-form-status">This local preview cannot send messages. Please use the published website to submit an inquiry.</p>}
+              {submission === "error" && <p role="alert" className="clinic-form-status">We couldn’t confirm your message was received. Your details are still here, or you can email <a href={`mailto:${clinic.email}`}>{clinic.email}</a> or call <a href={clinic.phoneHref}>{clinic.phone}</a>.</p>}
             </form>
           </div>
         </div>
