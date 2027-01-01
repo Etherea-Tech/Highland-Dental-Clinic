@@ -858,3 +858,30 @@ html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 .clinic-root-insights dd { font-size: 15px; line-height: 1.75; margin: 0; }
 @media (max-width: 899px) { .clinic-root-explainer { grid-template-columns: 1fr; gap: 20px; } .clinic-root-explainer-art { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 18px 24px; padding: 28px; } .clinic-root-explainer-symbol { grid-column: 2; grid-row: 1 / 3; padding: 0; } .clinic-root-explainer-symbol .clinic-root-canal-icon { width: 72px; height: 72px; } .clinic-root-explainer-caption { grid-column: 1; } }
 @media (max-width: 599px) { .clinic-root-warning-grid { grid-template-columns: 1fr; } .clinic-root-explainer { padding: 16px; } .clinic-root-explainer-art { gap: 10px 12px; padding: 20px; } .clinic-root-explainer-symbol .clinic-root-canal-icon { width: 56px; height: 64px; } .clinic-root-explainer-caption { font-size: 13px; } .clinic-root-explainer-caption strong { font-size: 16px; } .clinic-root-explainer-copy { padding: 0 4px 8px; } }
+
+
+/* Holiday notice */
+.clinic-holiday-dialog { position: fixed; inset: 0; margin: auto; width: min(440px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 0; overflow: auto; border: 1px solid #d2dfe4; border-radius: 24px; background: #fefefe; color: #26364a; box-shadow: 0 24px 80px rgb(20 35 53 / 30%); }
+.clinic-holiday-dialog::backdrop { background: rgb(25 38 56 / 55%); backdrop-filter: blur(3px); }
+.clinic-holiday-art { position: relative; overflow: hidden; height: 148px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #fefefe; background: radial-gradient(ellipse at 50% 110%, #34768a 0%, transparent 65%), linear-gradient(120deg, #26364a, #4a597a); }
+.clinic-holiday-art > span { position: relative; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #d3eef2; }
+.clinic-new-year-doodle { position: relative; width: min(190px, 48%); height: auto; overflow: visible; filter: drop-shadow(0 3px 5px rgb(15 27 44 / 35%)); }
+.clinic-new-year-digit { transform-box: fill-box; transform-origin: center; animation: clinic-new-year-reveal .7s cubic-bezier(.2,.8,.3,1.2) both; }
+@keyframes clinic-new-year-reveal {
+  0% { opacity: 0; transform: translateY(12px) scale(.65); }
+  65% { opacity: 1; transform: translateY(-4px) scale(1.08); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.clinic-holiday-fireworks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.clinic-firework-burst { stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; fill: currentColor; transform-origin: 0 0; animation: clinic-firework-bloom 3.8s ease-out infinite; }
+.clinic-firework-burst path { fill: none; }
+@keyframes clinic-firework-bloom { 0% { opacity: 0; transform: scale(.15); } 15% { opacity: 1; transform: scale(.8); } 35% { opacity: .85; transform: scale(1); } 65%, 100% { opacity: 0; transform: scale(1.1); } }
+.clinic-holiday-close { position: absolute; top: 12px; right: 12px; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid rgb(255 255 255 / 35%); border-radius: 50%; background: rgb(38 54 74 / 65%); color: #fff; cursor: pointer; }
+.clinic-holiday-copy { padding: 25px 28px 28px; }
+.clinic-holiday-label { display: flex; align-items: center; gap: 7px; color: #34768a; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.clinic-holiday-copy h2 { margin: 10px 0 12px; font-size: 32px; line-height: 1.2; font-weight: 750; color: #4a597a; }
+.clinic-holiday-copy > p:not(.clinic-holiday-label) { font-size: 15px; line-height: 1.65; }
+.clinic-holiday-wish { margin-top: 10px; color: #526274; }
+.clinic-holiday-copy .clinic-button { margin-top: 20px; }
+@media (prefers-reduced-motion: reduce) { .clinic-firework-burst { animation: none; opacity: .8; } .clinic-new-year-digit { animation: none; } }
+@media (max-width: 480px) { .clinic-holiday-art { height: 112px; } .clinic-holiday-copy { padding: 20px; } .clinic-holiday-copy h2 { font-size: 28px; } }
